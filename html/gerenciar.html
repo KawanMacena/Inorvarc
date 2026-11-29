@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de ocorrêcias</title>
+    <link rel="stylesheet" href="../css/gerenciamento.css">
+
+    <!-- FONTE -->
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+
+    <script src="../js/geren.js" defer></script>
+</head>
+<body>
+    
+    <header class="cabecalho">
+    
+        <div class="indetificacao">
+            <img src="../img/logo2.png" class="logo2">
+        </div>
+        <div class="relatorio">Relatório</div>
+        <!-- <div class="perfil">AD</div> -->
+    </header>
+    
+    <main class="container">
+        <!---CABEÇALHO-->
+            <!-- FOTO DO PROBLEMA -->
+        <section class="card foto-problema">
+
+            <h2>Foto do Problema</h2>
+
+            <div class="imagem-ocorrencia">
+                <div id="fotos" class="fotos"></div>
+                <p id="legendaFoto">carregando...</p>
+                <img src="" alt="Foto do problema">
+
+                <p>Foto encaminhada pelo cidadão</p>
+                <span id="categoria">Categoria:</span>
+            </div>
+
+        </section>
+
+
+        <!-- LOCALIZAÇÃO -->
+        <section class="card localizacao">
+
+            <h2>Localização Exata</h2>
+
+            <div class="endereco">
+                <span>📍 Endereço</span>
+                <p>Mapa geográfico:</p>
+            </div>
+
+            <div class="mapa">
+                <div class="marcador">📍</div>
+                <a id="linkMapa" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir no Google Maps</a>
+            </div>
+
+        </section>
+
+
+        <!-- DETALHES DA SOLICITAÇÃO -->
+        <section class="card detalhes">
+
+            <h2>Detalhes da Solicitação</h2>
+
+            <div class="informacao">
+                <span>Descrição do Cidadão</span>
+                <p id="descricao" class="texto-livre"></p>
+            </div>
+
+            <div class="informacao">
+                <span>Data de Recebimento</span>
+                <p id="dataRecebimento"></p>
+            </div>
+
+            <div class="informacao">
+                <span>Reportado por</span>
+                <p>Cidadão Anônimo</p>
+            </div>
+
+        </section>
+
+
+        <!-- GERENCIAR STATUS -->
+        <section class="card gerenciamento">
+
+            <h2>Gerenciar Status</h2>
+
+            <label>Status Atual</label>
+
+            <div class="status-atual"></div>
+
+            <label>Atualizar para:</label>
+
+            <div class="opcoes-status button">
+
+                <button type="button" data-status="pendente">Pendente</button>
+                <button type="button" data-status="em_analise">Em análise</button>
+                <button type="button" data-status="em_andamento">Em andamento</button>
+                <button type="button" data-status="concluido">Concluído</button>
+                
+            </div>
+
+        </section>
+
+
+        <!-- NOTAS INTERNAS -->
+        <section class="card notas">
+
+            <h2>Notas Internas</h2>
+
+            <textarea id ="nota" placeholder="Adicione observações sobre esta ocorrência. (ESCREVA AQUI.)"></textarea>
+
+            <button class="salvar-notas" type="button">Salvar Notas</button>
+            
+        </section>
+        
+        
+        <!-- AÇÕES RÁPIDAS -->
+        <section class="card acoes">
+            
+            <h2>Ações Rápidas</h2>
+            
+            <button class="atribuir">Atribuir Equipe</button>
+            
+            <button class="imprimir">Imprimir Relatório </button>
+            
+            <button class="compartilhar">Compartilhar </button>
+
+            <button class="voltar">Voltar</button>
+            
+        </section>
+    </main>
+
+</body>
+</html>
