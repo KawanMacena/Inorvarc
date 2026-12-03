@@ -120,6 +120,8 @@ async function iniciar() {
         return;
     }
 
+    await preencherIniciaisPerfil();
+
     campoBusca.addEventListener("input", desenharTabela);
     filtroStatus.addEventListener("change", desenharTabela);
 

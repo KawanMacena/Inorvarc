@@ -8,6 +8,7 @@ let tipoAcessoAtual = "cidadao";
 
 const paginaAcesso = window.location.origin + window.location.pathname;
 const paginaPainel = new URL("../painel/index.html", window.location.href).href;
+const paginaCidadao = new URL("../cidadao/index.html", window.location.href).href;
 
 document.querySelectorAll("img").forEach((imagem) => {
     imagem.addEventListener("error", () => {
@@ -160,8 +161,7 @@ async function irParaOLugarCerto(tipoAcesso) {
         return;
     }
 
-    fecharPainel();
-    alert("Login realizado. O acompanhamento do cidadão é feito pelo aplicativo.");
+    window.location.href = paginaCidadao;
 }
 
 async function entrarComSenha(evento, tipoAcesso) {

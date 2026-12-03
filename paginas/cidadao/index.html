@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172D4B">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Minhas solicitações - Inovarc</title>
+    <link rel="stylesheet" href="../../assets/css/cidadao.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"
+        integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"
+        crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+    <script src="../../assets/js/supabase-config.js" defer></script>
+    <script src="../../assets/js/cliente-supabase.js" defer></script>
+    <script src="../../assets/js/protecao-cidadao.js" defer></script>
+    <script src="../../assets/js/ocorrencias.js" defer></script>
+    <script src="../../assets/js/cidadao.js" defer></script>
+</head>
+<body class="aguardando-acesso">
+    <header class="cabecalho">
+        <img src="../../assets/img/logo2.png" alt="Logo Inovarc" class="logo">
+        <div class="titulo">
+            <h1>Área do Cidadão</h1>
+            <p>Relate e acompanhe suas solicitações</p>
+        </div>
+        <div class="acoes-topo">
+            <div class="perfil" id="iniciaisPerfil">EU</div>
+            <a href="../acesso/index.html" data-sair>Sair</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="abas" aria-label="Seções">
+            <button type="button" class="aba ativa" data-aba="relato">Nova solicitação</button>
+            <button type="button" class="aba" data-aba="lista">Minhas solicitações</button>
+        </nav>
+
+        <section id="painelRelato" class="painel">
+            <h2>Registrar ocorrência</h2>
+            <p class="ajuda">Descreva o problema, informe o local e envie até 5 fotos.</p>
+
+            <form id="formRelato">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                </select>
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" rows="5" minlength="5" maxlength="2000"
+                    placeholder="Descreva o problema com o máximo de detalhes" required></textarea>
+
+                <label for="endereco">Endereço</label>
+                <input id="endereco" name="endereco" type="text" maxlength="300"
+                    placeholder="Rua, número e bairro (opcional se usar GPS)">
+
+                <div class="linha-gps">
+                    <button type="button" id="usarGps">Usar minha localização</button>
+                    <p id="statusGps">GPS ainda não usado.</p>
+                </div>
+
+                <label for="fotos">Fotos (até 5)</label>
+                <input id="fotos" name="fotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+
+                <ul id="listaFotos" class="lista-fotos"></ul>
+
+                <button class="btn-enviar" type="submit">Enviar solicitação</button>
+            </form>
+        </section>
+
+        <section id="painelLista" class="painel" hidden>
+            <h2>Minhas solicitações</h2>
+            <p class="ajuda">Acompanhe o status das ocorrências que você registrou.</p>
+            <div id="listaOcorrencias" class="lista-ocorrencias"></div>
+        </section>
+    </main>
+</body>
+</html>

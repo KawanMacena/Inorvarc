@@ -231,6 +231,8 @@ async function iniciar() {
 
     localStorage.removeItem("notasGerenciamento");
 
+    await preencherIniciaisPerfil();
+
     if (await carregarOcorrencia()) {
         carregarNotas();
     }
