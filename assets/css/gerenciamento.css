@@ -26,16 +26,45 @@
     letter-spacing: 0.02em;
 }
 
+.cabecalho-direita {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    justify-self: end;
+}
+
+.cabecalho-direita a {
+    color: var(--cor-branco);
+    font-weight: 600;
+    text-decoration: none;
+}
+
 .perfil {
     display: grid;
     width: 2.5rem;
     height: 2.5rem;
     place-items: center;
-    justify-self: end;
     border-radius: 999px;
     background: var(--cor-aviso);
     color: var(--cor-primaria);
     font-weight: 700;
+}
+
+.lista-historico {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.55rem;
+    color: var(--cor-muted-2);
+}
+
+.lista-historico strong {
+    color: var(--cor-titulo);
+}
+
+.lista-historico em {
+    font-style: normal;
+    color: #8aa0aa;
 }
 
 .container {

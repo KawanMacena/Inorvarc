@@ -92,6 +92,16 @@ document.addEventListener("keydown", (evento) => {
     }
 });
 
+document.querySelectorAll("[data-olho]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+        const campo = botao.parentElement.querySelector("input");
+        const mostrar = campo.type === "password";
+        campo.type = mostrar ? "text" : "password";
+        botao.textContent = mostrar ? "Ocultar" : "Mostrar";
+        botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+    });
+});
+
 
 function senhaForte(senha) {
     return senha.length >= 8 && /[A-Za-z]/.test(senha) && /\d/.test(senha);
@@ -191,7 +201,7 @@ async function entrarComSenha(evento, tipoAcesso) {
     }
 
     const formulario = evento.target;
-    const botao = formulario.querySelector(".btn-login");
+    const botao = formulario.querySelector('button[type="submit"]');
     botao.disabled = true;
 
     const { error } = await banco.auth.signInWithPassword({
@@ -232,7 +242,7 @@ formCadastroCidadao.addEventListener("submit", async (evento) => {
         return;
     }
 
-    const botao = formCadastroCidadao.querySelector(".btn-login");
+    const botao = formCadastroCidadao.querySelector('button[type="submit"]');
     botao.disabled = true;
 
     const { error } = await banco.auth.signUp({
@@ -276,7 +286,7 @@ formCadastroAdmin.addEventListener("submit", async (evento) => {
         return;
     }
 
-    const botao = formCadastroAdmin.querySelector(".btn-login");
+    const botao = formCadastroAdmin.querySelector('button[type="submit"]');
     botao.disabled = true;
 
     const { error } = await banco.auth.signUp({

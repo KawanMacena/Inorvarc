@@ -7,20 +7,32 @@ const campoEndereco = document.getElementById("endereco");
 const campoFotos = document.getElementById("fotos");
 const listaFotos = document.getElementById("listaFotos");
 const botaoGps = document.getElementById("usarGps");
+const botaoLimparGps = document.getElementById("limparGps");
+const botaoLimparFotos = document.getElementById("limparFotos");
 const statusGps = document.getElementById("statusGps");
+const contadorDescricao = document.getElementById("contadorDescricao");
 const botaoEnviar = formRelato.querySelector(".btn-enviar");
 const listaOcorrencias = document.getElementById("listaOcorrencias");
 const painelRelato = document.getElementById("painelRelato");
 const painelLista = document.getElementById("painelLista");
+const filtroMinhas = document.getElementById("filtroMinhas");
+const resumoLista = document.getElementById("resumoLista");
+const dialogo = document.getElementById("detalheOcorrencia");
 
 let latitude = null;
 let longitude = null;
 let arquivosSelecionados = [];
+let minhasOcorrencias = [];
+let ocorrenciaDetalhe = null;
 
 function limparGps() {
     latitude = null;
     longitude = null;
     statusGps.textContent = "GPS ainda não usado.";
+}
+
+function atualizarContador() {
+    contadorDescricao.textContent = campoDescricao.value.length + " / 2000";
 }
 
 function mostrarAba(nome) {
@@ -41,19 +53,33 @@ document.querySelectorAll(".aba").forEach((botao) => {
     botao.addEventListener("click", () => mostrarAba(botao.dataset.aba));
 });
 
+document.getElementById("novaPelaLista").addEventListener("click", () => mostrarAba("relato"));
+
 function desenharMiniaturas() {
     listaFotos.replaceChildren();
 
-    arquivosSelecionados.forEach((arquivo) => {
+    arquivosSelecionados.forEach((arquivo, indice) => {
         const imagem = document.createElement("img");
         imagem.src = URL.createObjectURL(arquivo);
         imagem.alt = "Prévia da foto";
 
+        const remover = document.createElement("button");
+        remover.type = "button";
+        remover.className = "remover-foto";
+        remover.textContent = "×";
+        remover.setAttribute("aria-label", "Remover foto");
+        remover.addEventListener("click", () => {
+            arquivosSelecionados.splice(indice, 1);
+            desenharMiniaturas();
+        });
+
         const item = document.createElement("li");
-        item.append(imagem);
+        item.append(imagem, remover);
         listaFotos.append(item);
     });
 }
+
+campoDescricao.addEventListener("input", atualizarContador);
 
 campoFotos.addEventListener("change", () => {
     const novos = Array.from(campoFotos.files || []);
@@ -67,6 +93,14 @@ campoFotos.addEventListener("change", () => {
     campoFotos.value = "";
     desenharMiniaturas();
 });
+
+botaoLimparFotos.addEventListener("click", () => {
+    arquivosSelecionados = [];
+    campoFotos.value = "";
+    desenharMiniaturas();
+});
+
+botaoLimparGps.addEventListener("click", limparGps);
 
 botaoGps.addEventListener("click", () => {
     if (!navigator.geolocation) {
@@ -101,6 +135,9 @@ async function carregarCategorias() {
         alert("Não foi possível carregar as categorias.");
         return;
     }
+
+    const primeira = selectCategoria.options[0];
+    selectCategoria.replaceChildren(primeira);
 
     data.forEach((categoria) => {
         const opcao = document.createElement("option");
@@ -192,10 +229,22 @@ formRelato.addEventListener("submit", async (evento) => {
     arquivosSelecionados = [];
     desenharMiniaturas();
     limparGps();
+    atualizarContador();
     botaoEnviar.disabled = false;
     alert("Solicitação enviada com sucesso.");
     mostrarAba("lista");
 });
+
+async function abrirDetalhe(ocorrencia) {
+    ocorrenciaDetalhe = ocorrencia;
+    document.getElementById("detalheTitulo").textContent = "#" + ocorrencia.id_ocorrencia + " · " + ocorrencia.categoria.nome;
+    document.getElementById("detalheStatus").textContent = nomesDeStatus[ocorrencia.status_atual];
+    document.getElementById("detalheLocal").textContent = textoDoLocal(ocorrencia.localizacao);
+    document.getElementById("detalheDescricao").textContent = ocorrencia.descricao;
+    document.getElementById("detalheData").textContent = formatarData(ocorrencia.data_registro);
+    await carregarHistorico(ocorrencia.id_ocorrencia, document.getElementById("detalheHistorico"));
+    dialogo.showModal();
+}
 
 function criarCard(ocorrencia) {
     const titulo = document.createElement("strong");
@@ -214,10 +263,53 @@ function criarCard(ocorrencia) {
     status.className = "selo-status";
     status.textContent = nomesDeStatus[ocorrencia.status_atual];
 
+    const ver = document.createElement("button");
+    ver.type = "button";
+    ver.className = "btn-secundario";
+    ver.textContent = "Ver detalhes";
+    ver.addEventListener("click", () => abrirDetalhe(ocorrencia));
+
+    const compartilhar = document.createElement("button");
+    compartilhar.type = "button";
+    compartilhar.className = "btn-secundario";
+    compartilhar.textContent = "Compartilhar";
+    compartilhar.addEventListener("click", () => {
+        compartilharConteudo(
+            "Inovarc · Solicitação #" + ocorrencia.id_ocorrencia,
+            nomesDeStatus[ocorrencia.status_atual] + " · " + ocorrencia.descricao,
+            window.location.href
+        );
+    });
+
+    const acoes = document.createElement("div");
+    acoes.className = "acoes-card";
+    acoes.append(ver, compartilhar);
+
     const card = document.createElement("article");
     card.className = "item-ocorrencia";
-    card.append(titulo, local, descricao, meta, status);
+    card.append(titulo, local, descricao, meta, status, acoes);
     return card;
+}
+
+function desenharMinhasOcorrencias() {
+    const status = filtroMinhas.value;
+    const filtradas = minhasOcorrencias.filter((ocorrencia) => {
+        return status === "" || ocorrencia.status_atual === status;
+    });
+
+    resumoLista.textContent = filtradas.length + " solicitação(ões) exibida(s).";
+
+    if (filtradas.length === 0) {
+        const aviso = document.createElement("p");
+        aviso.className = "vazio";
+        aviso.textContent = minhasOcorrencias.length === 0
+            ? "Você ainda não registrou nenhuma solicitação."
+            : "Nenhuma solicitação com esse status.";
+        listaOcorrencias.replaceChildren(aviso);
+        return;
+    }
+
+    listaOcorrencias.replaceChildren(...filtradas.map(criarCard));
 }
 
 async function carregarMinhasOcorrencias() {
@@ -238,13 +330,31 @@ async function carregarMinhasOcorrencias() {
         return;
     }
 
-    if (data.length === 0) {
-        aviso.textContent = "Você ainda não registrou nenhuma solicitação.";
+    minhasOcorrencias = data;
+    desenharMinhasOcorrencias();
+}
+
+filtroMinhas.addEventListener("change", desenharMinhasOcorrencias);
+
+document.getElementById("compartilharDetalhe").addEventListener("click", () => {
+    if (!ocorrenciaDetalhe) {
         return;
     }
 
-    listaOcorrencias.replaceChildren(...data.map(criarCard));
-}
+    compartilharConteudo(
+        "Inovarc · Solicitação #" + ocorrenciaDetalhe.id_ocorrencia,
+        nomesDeStatus[ocorrenciaDetalhe.status_atual] + " · " + ocorrenciaDetalhe.descricao
+    );
+});
+
+document.getElementById("atualizarCidadao").addEventListener("click", async () => {
+    if (!painelLista.hidden) {
+        await carregarMinhasOcorrencias();
+    } else {
+        await carregarCategorias();
+        alert("Categorias atualizadas.");
+    }
+});
 
 async function iniciar() {
     if (!(await protegerPaginaCidadao())) {
@@ -253,6 +363,7 @@ async function iniciar() {
 
     await preencherIniciaisPerfil();
     await carregarCategorias();
+    atualizarContador();
 }
 
 iniciar();

@@ -25,8 +25,11 @@
 <body class="shell aguardando-acesso">
     <header class="cabecalho">
         <img src="../../assets/img/logo-inovarc.png" alt="Logo Inovarc" class="logo2">
-        <div class="relatorio">Solicitação</div>
-        <div class="perfil no-print" id="iniciaisPerfil">AD</div>
+        <div class="relatorio" id="tituloSolicitacao">Solicitação</div>
+        <div class="cabecalho-direita no-print">
+            <div class="perfil" id="iniciaisPerfil">AD</div>
+            <a href="../acesso/index.html" data-sair>Sair</a>
+        </div>
     </header>
 
     <main class="container">
@@ -71,6 +74,16 @@
                 <span>Reportado por</span>
                 <p id="reportadoPor"></p>
             </div>
+
+            <div class="informacao">
+                <span>Equipe responsável</span>
+                <p id="equipeResponsavel">Não atribuída</p>
+            </div>
+        </section>
+
+        <section class="card historico">
+            <h2>Histórico de status</h2>
+            <ul id="listaHistorico" class="lista-historico"></ul>
         </section>
 
         <section class="card notas">

@@ -36,10 +36,20 @@
     gap: 0.85rem;
 }
 
-.acoes-topo a {
+.acoes-topo a,
+.btn-atualizar {
     color: var(--cor-azul-suave);
+    font: inherit;
     font-weight: 600;
     text-decoration: none;
+}
+
+.btn-atualizar {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 70%);
+    cursor: pointer;
 }
 
 .perfil {
@@ -93,6 +103,47 @@
 .ajuda {
     margin: 0 0 1.25rem;
     color: var(--cor-muted-2);
+}
+
+.lista-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.lista-topo .ajuda {
+    margin-bottom: 0;
+}
+
+.contador {
+    margin: -0.4rem 0 0.6rem;
+    color: #8aa0aa;
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.btn-secundario {
+    min-height: 2.4rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 0.8rem;
+    background: #edf3f5;
+    color: var(--cor-azul-suave);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.btn-pequeno {
+    width: auto;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.9rem;
+}
+
+#filtroMinhas {
+    margin-bottom: 1rem;
 }
 
 form {
@@ -164,6 +215,7 @@ textarea:focus {
 }
 
 .lista-fotos li {
+    position: relative;
     width: 5.5rem;
     height: 5.5rem;
     overflow: hidden;
@@ -175,6 +227,76 @@ textarea:focus {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.remover-foto {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(18 63 88 / 85%);
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.acoes-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+.lista-historico {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.4rem;
+    color: var(--cor-muted-2);
+}
+
+.texto-livre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.dialogo {
+    width: min(92vw, 34rem);
+    border: 0;
+    border-radius: 1.4rem;
+    padding: 0;
+    background: transparent;
+}
+
+.dialogo::backdrop {
+    background: rgb(16 47 66 / 45%);
+}
+
+.dialogo-conteudo {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.25rem;
+}
+
+.dialogo-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.dialogo-topo h2,
+.dialogo-conteudo h3 {
+    margin: 0;
+    color: var(--cor-titulo);
+}
+
+.dialogo-acoes {
+    display: flex;
+    gap: 0.6rem;
 }
 
 .btn-enviar {

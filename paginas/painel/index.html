@@ -38,12 +38,13 @@
         </div>
 
         <div class="header-right">
+            <button type="button" class="btn-atualizar" id="atualizarPainel">Atualizar</button>
             <a href="../acesso/index.html" data-sair>Sair</a>
 
-            <div class="notificacao">
+            <button type="button" class="notificacao" id="filtroPendentes" title="Ver pendentes" aria-label="Ver pendentes">
                 🔔
                 <span id="contadorPendentes">0</span>
-            </div>
+            </button>
 
             <div class="perfil" id="iniciaisPerfil">AD</div>
         </div>
@@ -54,25 +55,25 @@
 
         <section class="cards">
 
-            <div class="card pendente">
+            <button type="button" class="card pendente" data-filtrar="pendente">
                 <h3>Pendentes</h3>
                 <h2 data-total="pendente">0</h2>
-            </div>
+            </button>
 
-            <div class="card analise">
+            <button type="button" class="card analise" data-filtrar="em_analise">
                 <h3>Em Análise</h3>
                 <h2 data-total="em_analise">0</h2>
-            </div>
+            </button>
 
-            <div class="card andamento">
+            <button type="button" class="card andamento" data-filtrar="em_andamento">
                 <h3>Em Andamento</h3>
                 <h2 data-total="em_andamento">0</h2>
-            </div>
+            </button>
 
-            <div class="card concluido">
+            <button type="button" class="card concluido" data-filtrar="concluido">
                 <h3>Concluídos</h3>
                 <h2 data-total="concluido">0</h2>
-            </div>
+            </button>
 
         </section>
 
@@ -87,6 +88,8 @@
                 <option value="em_andamento">Em andamento</option>
                 <option value="concluido">Concluído</option>
             </select>
+
+            <button type="button" class="btn-limpar" id="limparFiltros">Limpar filtros</button>
 
         </section>
 

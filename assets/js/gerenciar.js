@@ -2,12 +2,17 @@
 
 const idOcorrencia = Number(new URLSearchParams(window.location.search).get("id"));
 const paginaPainel = "../painel/index.html";
+const chaveEquipe = "equipeOcorrencia:" + idOcorrencia;
 
 const statusAtual = document.querySelector(".status-atual");
 const opcoesStatus = document.querySelectorAll(".opcoes-status button");
 const listaNotas = document.querySelector(".lista-notas");
 const campoNotas = document.querySelector(".notas textarea");
 const botaoSalvarNotas = document.querySelector(".salvar-notas");
+const campoEquipe = document.getElementById("equipeResponsavel");
+const listaHistorico = document.getElementById("listaHistorico");
+
+let ocorrenciaAtual = null;
 
 function voltarAoPainel(mensagem) {
     if (mensagem) {
@@ -34,6 +39,11 @@ function linkDoMapa(localizacao) {
         : localizacao.endereco;
 
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(busca);
+}
+
+function mostrarEquipe() {
+    const salva = localStorage.getItem(chaveEquipe);
+    campoEquipe.textContent = salva && salva.trim() !== "" ? salva : "Não atribuída";
 }
 
 async function mostrarFotos(imagens) {
@@ -64,6 +74,9 @@ async function mostrarFotos(imagens) {
 }
 
 function preencherOcorrencia(ocorrencia) {
+    ocorrenciaAtual = ocorrencia;
+
+    document.getElementById("tituloSolicitacao").textContent = "Solicitação #" + ocorrencia.id_ocorrencia;
     document.getElementById("categoria").textContent = "Categoria: " + ocorrencia.categoria.nome;
     document.getElementById("endereco").textContent = textoDoLocal(ocorrencia.localizacao);
     document.getElementById("descricao").textContent = ocorrencia.descricao;
@@ -80,6 +93,7 @@ function preencherOcorrencia(ocorrencia) {
     }
 
     marcarStatus(ocorrencia.status_atual);
+    mostrarEquipe();
     mostrarFotos(ocorrencia.imagem);
 }
 
@@ -129,6 +143,21 @@ async function carregarNotas() {
     listaNotas.replaceChildren(...data.map(criarNota));
 }
 
+async function salvarNota(conteudo) {
+    const { data, error } = await banco
+        .from("nota_ocorrencia")
+        .insert({ id_ocorrencia: idOcorrencia, conteudo: conteudo })
+        .select("id_nota, conteudo, data_registro, administrador(nome)")
+        .single();
+
+    if (error) {
+        return null;
+    }
+
+    listaNotas.prepend(criarNota(data));
+    return data;
+}
+
 opcoesStatus.forEach((botao) => {
     botao.addEventListener("click", async () => {
         const novoStatus = botao.dataset.status;
@@ -145,6 +174,10 @@ opcoesStatus.forEach((botao) => {
         }
 
         marcarStatus(novoStatus);
+        if (ocorrenciaAtual) {
+            ocorrenciaAtual.status_atual = novoStatus;
+        }
+        carregarHistorico(idOcorrencia, listaHistorico);
     });
 });
 
@@ -157,37 +190,40 @@ botaoSalvarNotas.addEventListener("click", async () => {
     }
 
     botaoSalvarNotas.disabled = true;
-
-    const { data, error } = await banco
-        .from("nota_ocorrencia")
-        .insert({ id_ocorrencia: idOcorrencia, conteudo: conteudo })
-        .select("id_nota, conteudo, data_registro, administrador(nome)")
-        .single();
-
+    const nota = await salvarNota(conteudo);
     botaoSalvarNotas.disabled = false;
 
-    if (error) {
+    if (!nota) {
         alert("Não foi possível salvar a nota.");
         return;
     }
 
-    listaNotas.prepend(criarNota(data));
     campoNotas.value = "";
 });
 
-document.querySelector(".atribuir").addEventListener("click", () => {
-    const equipe = prompt("Digite o nome da equipe responsável:");
+document.querySelector(".atribuir").addEventListener("click", async () => {
+    const equipe = prompt("Digite o nome da equipe responsável:", localStorage.getItem(chaveEquipe) || "");
 
     if (equipe === null) {
         return;
     }
 
-    if (equipe.trim() === "") {
+    const nome = equipe.trim();
+    if (nome === "") {
         alert("Informe o nome da equipe.");
         return;
     }
 
-    alert("Equipe atribuída: " + equipe);
+    localStorage.setItem(chaveEquipe, nome);
+    mostrarEquipe();
+
+    const nota = await salvarNota("Equipe atribuída: " + nome);
+    if (!nota) {
+        alert("Equipe salva nesta máquina, mas a nota não foi gravada no banco.");
+        return;
+    }
+
+    alert("Equipe atribuída: " + nome);
 });
 
 document.querySelector(".imprimir").addEventListener("click", () => {
@@ -195,24 +231,12 @@ document.querySelector(".imprimir").addEventListener("click", () => {
 });
 
 document.querySelector(".compartilhar").addEventListener("click", async () => {
-    const dados = {
-        title: "Gerenciamento",
-        text: "Confira a tela de gerenciamento.",
-        url: window.location.href
-    };
+    const status = ocorrenciaAtual ? nomesDeStatus[ocorrenciaAtual.status_atual] : "";
+    const texto = ocorrenciaAtual
+        ? "Solicitação #" + ocorrenciaAtual.id_ocorrencia + " · " + status + " · " + ocorrenciaAtual.descricao
+        : "Confira a solicitação no Inovarc.";
 
-    try {
-        if (navigator.share) {
-            await navigator.share(dados);
-        } else {
-            await navigator.clipboard.writeText(dados.url);
-            alert("Link copiado com sucesso!");
-        }
-    } catch (erro) {
-        if (erro.name !== "AbortError") {
-            alert("Não foi possível compartilhar.");
-        }
-    }
+    await compartilharConteudo("Inovarc · Solicitação #" + idOcorrencia, texto);
 });
 
 document.querySelector(".voltar").addEventListener("click", () => {
@@ -235,6 +259,7 @@ async function iniciar() {
 
     if (await carregarOcorrencia()) {
         carregarNotas();
+        carregarHistorico(idOcorrencia, listaHistorico);
     }
 }
 

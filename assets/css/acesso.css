@@ -297,11 +297,33 @@
     color: var(--cor-azul);
 }
 
+.campo-controle .btn-olho {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--cor-azul-claro);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.campo-controle input {
+    padding-right: 4.5rem;
+}
+
 .card-ajuda {
     display: none;
+    width: 100%;
     padding: 1.25rem 1.4rem;
     align-items: flex-start;
     gap: 1rem;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
 }
 
 .card-ajuda.ativo {

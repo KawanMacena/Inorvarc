@@ -30,6 +30,18 @@ function mostrarMensagem(texto) {
     corpoTabela.replaceChildren(linha);
 }
 
+function marcarCardAtivo(status) {
+    document.querySelectorAll("[data-filtrar]").forEach((card) => {
+        card.classList.toggle("ativo", card.dataset.filtrar === status);
+    });
+}
+
+function aplicarFiltro(status) {
+    filtroStatus.value = status || "";
+    marcarCardAtivo(status || "");
+    desenharTabela();
+}
+
 function criarLinha(ocorrencia) {
     const link = document.createElement("a");
     link.href = "../gerenciar/index.html?id=" + ocorrencia.id_ocorrencia;
@@ -115,6 +127,10 @@ async function carregarTotais() {
     contadorPendentes.textContent = document.querySelector('[data-total="pendente"]').textContent;
 }
 
+async function atualizarPainel() {
+    await Promise.all([carregarTotais(), carregarOcorrencias()]);
+}
+
 async function iniciar() {
     if (!(await protegerPagina())) {
         return;
@@ -123,10 +139,27 @@ async function iniciar() {
     await preencherIniciaisPerfil();
 
     campoBusca.addEventListener("input", desenharTabela);
-    filtroStatus.addEventListener("change", desenharTabela);
+    filtroStatus.addEventListener("change", () => {
+        marcarCardAtivo(filtroStatus.value);
+        desenharTabela();
+    });
 
-    carregarTotais();
-    carregarOcorrencias();
+    document.querySelectorAll("[data-filtrar]").forEach((card) => {
+        card.addEventListener("click", () => aplicarFiltro(card.dataset.filtrar));
+    });
+
+    document.getElementById("filtroPendentes").addEventListener("click", () => {
+        aplicarFiltro("pendente");
+    });
+
+    document.getElementById("limparFiltros").addEventListener("click", () => {
+        campoBusca.value = "";
+        aplicarFiltro("");
+    });
+
+    document.getElementById("atualizarPainel").addEventListener("click", atualizarPainel);
+
+    atualizarPainel();
 }
 
 iniciar();

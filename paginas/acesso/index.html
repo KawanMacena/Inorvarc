@@ -169,6 +169,7 @@
                             <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
                             <input id="senhaCidadao" name="senha" type="password" autocomplete="current-password"
                                 maxlength="72" placeholder="••••••••" required>
+                            <button type="button" class="btn-olho" data-olho aria-label="Mostrar senha">Mostrar</button>
                         </div>
                     </div>
 
@@ -188,15 +189,15 @@
                     </p>
                 </form>
 
-                <aside class="card-ajuda glass" data-ajuda="cidadao">
+                <button type="button" class="card-ajuda glass" data-ajuda="cidadao" data-abrir-cadastro="cidadao">
                     <span class="icone-caixa cidadao" aria-hidden="true">
                         <svg width="22" height="22"><use href="#icone-usuario"></use></svg>
                     </span>
-                    <div>
+                    <span>
                         <strong>Primeira vez aqui?</strong>
                         <p>Crie sua conta gratuitamente e comece a reportar problemas na sua cidade em segundos.</p>
-                    </div>
-                </aside>
+                    </span>
+                </button>
 
                 <form id="loginAdmin" class="login-form glass" data-form="admin">
                     <div class="icone-caixa gestor icone-form" aria-hidden="true">
@@ -224,6 +225,7 @@
                             <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
                             <input id="senhaAdmin" name="senha" type="password" autocomplete="current-password"
                                 maxlength="72" placeholder="••••••••" required>
+                            <button type="button" class="btn-olho" data-olho aria-label="Mostrar senha">Mostrar</button>
                         </div>
                     </div>
 
