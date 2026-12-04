@@ -15,14 +15,18 @@ O site é feito em HTML, CSS e JavaScript. O banco de dados e o login ficam no S
 ```
 index.html                  abre a tela de acesso
 paginas/
-  acesso/                   login, cadastros, Google e nova senha
+  acesso/                   landing Figma + login/cadastro
   cidadao/                  relato e acompanhamento das solicitações
   painel/                   painel de ocorrências (só administrador)
   gerenciar/                detalhes de uma ocorrência (só administrador)
 assets/
-  css/                      estilos de cada tela
+  css/
+    tokens.css              cores, tipografia e medidas da marca
+    base.css                componentes compartilhados (.shell, .glass, .btn)
+    acesso.css / cidadao.css / painel.css / gerenciamento.css
   img/                      logos e imagens
   js/                       scripts de cada tela e a conexão com o Supabase
+docs/estrutura-front.md     guia rápido para manutenção do front
 ```
 
 ## Como rodar

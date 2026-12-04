@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#172D4B">
+    <meta name="theme-color" content="#f2f6f7">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
-    <title>Inovarc - Cidadão</title>
+    <title>Inovarc</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/acesso.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"
         integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"
         crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
@@ -17,182 +19,390 @@
     <script src="../../assets/js/cliente-supabase.js" defer></script>
     <script src="../../assets/js/acesso.js" defer></script>
 </head>
-<body>
+<body class="shell">
     <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icone-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"/>
+        </symbol>
+        <symbol id="icone-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+        </symbol>
+        <symbol id="icone-celular" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>
+        </symbol>
+        <symbol id="icone-painel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+        </symbol>
+        <symbol id="icone-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 7L2 7"/>
+        </symbol>
+        <symbol id="icone-cadeado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </symbol>
+        <symbol id="icone-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </symbol>
+        <symbol id="icone-predio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+            <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/>
+        </symbol>
+        <symbol id="icone-voltar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+        </symbol>
+        <symbol id="icone-entrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </symbol>
         <symbol id="icone-google" viewBox="0 0 48 48">
             <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
             <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
             <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
             <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
         </symbol>
+        <symbol id="icone-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+        </symbol>
     </svg>
 
-    <main class="pagina">
-        <header class="cabecalho">
-            <img src="../../assets/img/logo.jpeg" alt="Logo Inovarc" class="logo">
-            <h1 class="title">Inovarc Cidadão</h1>
-            <p class="subtitle">Sistema de Gestão de Problemas Urbanos</p>
+    <main class="landing" id="escolha">
+        <header class="landing-cabecalho">
+            <img class="logo-marca" src="../../assets/img/logo-inovarc.png" alt="Inovarc">
+            <p class="eyebrow">Cidade conectada</p>
+            <h1 class="titulo-display">Cuidar da cidade pode ser simples.</h1>
+            <p class="texto-apoio landing-subtitulo">
+                Registre problemas urbanos em segundos ou gerencie os atendimentos com inteligência.
+            </p>
         </header>
 
-        <section class="container" id="escolha" aria-label="Escolha o tipo de acesso">
-            <button class="box" type="button" data-abrir-login="cidadao">
-                <img src="../../assets/img/cidadao.png" alt="" class="imagem-acesso">
-                <h2>Acesso Cidadão</h2>
-                <p>Reporte problemas urbanos de forma rápida e simples.</p>
-                <ul class="lista">
-                    <li>Tire foto do problema</li>
-                    <li>Localização automática</li>
-                    <li>Acompanhe suas solicitações</li>
-                </ul>
+        <section class="grade-acesso" aria-label="Escolha o tipo de acesso">
+            <button class="card-acesso glass" type="button" data-abrir-login="cidadao">
+                <span class="card-acesso-topo">
+                    <span class="icone-caixa cidadao" aria-hidden="true">
+                        <svg width="24" height="24"><use href="#icone-celular"></use></svg>
+                    </span>
+                    <svg class="card-seta" width="20" height="20" aria-hidden="true"><use href="#icone-seta"></use></svg>
+                </span>
+                <h2>Sou cidadão</h2>
+                <p>Reporte uma ocorrência, acompanhe o atendimento e ajude a transformar seu bairro.</p>
+                <div class="chips">
+                    <span class="chip"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Reporte em 30s</span>
+                    <span class="chip"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Localização automática</span>
+                    <span class="chip"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Status em tempo real</span>
+                </div>
             </button>
 
-            <button class="box" type="button" data-abrir-login="admin">
-                <img src="../../assets/img/painel.png" alt="" class="imagem-acesso">
-                <h2>Painel Administrativo</h2>
-                <p>Gerencie, organize e resolva as solicitações recebidas dos cidadãos.</p>
-                <ul class="lista">
-                    <li>Dashboards com estatísticas</li>
-                    <li>Gerencie status em tempo real</li>
-                    <li>Visualize localização exata</li>
-                </ul>
+            <button class="card-acesso glass" type="button" data-abrir-login="admin">
+                <span class="card-acesso-topo">
+                    <span class="icone-caixa gestor" aria-hidden="true">
+                        <svg width="24" height="24"><use href="#icone-painel"></use></svg>
+                    </span>
+                    <svg class="card-seta" width="20" height="20" aria-hidden="true"><use href="#icone-seta"></use></svg>
+                </span>
+                <h2>Sou gestor</h2>
+                <p>Visualize prioridades, coordene equipes e tome decisões com dados da cidade.</p>
+                <div class="chips">
+                    <span class="chip gestor"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Painel inteligente</span>
+                    <span class="chip gestor"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Mapa de calor</span>
+                    <span class="chip gestor"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Gestão integrada</span>
+                </div>
             </button>
         </section>
+
+        <p class="landing-rodape">Inovarc Cidadão · Gestão urbana mais humana</p>
     </main>
 
-    <div class="overlay" id="overlay"></div>
+    <div class="overlay" id="overlay" hidden></div>
 
-    <section class="login-container" id="login" aria-label="Acesso à conta" aria-hidden="true">
-        <div class="login-box">
-            <button class="btn-voltar" id="voltar" type="button" aria-label="Voltar">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M19 12H5M12 19l-7-7 7-7"/>
-                </svg>
+    <section class="auth" id="login" aria-label="Acesso à conta" aria-hidden="true" data-modo="cidadao">
+        <header class="auth-topo">
+            <img class="logo-marca logo-marca-pequena" src="../../assets/img/logo-inovarc.png" alt="Inovarc">
+            <button class="btn btn-fantasma" id="voltar" type="button">
+                <svg width="18" height="18" aria-hidden="true"><use href="#icone-voltar"></use></svg>
+                Voltar
             </button>
+        </header>
 
-            <form id="loginCidadao" class="login-form" data-form="cidadao">
-                <img src="../../assets/img/cidadao.png" alt="" class="imagem-formulario">
-                <h2>Acesso Cidadão</h2>
-                <p>Entre para acompanhar suas solicitações.</p>
+        <div class="auth-conteudo">
+            <aside class="auth-destaque glass" aria-hidden="true">
+                <p class="auth-selo">
+                    <svg width="16" height="16" aria-hidden="true"><use href="#icone-escudo"></use></svg>
+                    Ambiente seguro para gestores
+                </p>
+                <h2 class="titulo-display titulo-destaque">Decisões melhores para uma cidade mais inteligente.</h2>
+                <p class="texto-apoio">Acompanhe ocorrências, identifique regiões críticas e coordene equipes em um só lugar.</p>
+                <div class="metricas">
+                    <div class="metrica glass">
+                        <strong>24h</strong>
+                        <span>monitoramento</span>
+                    </div>
+                    <div class="metrica glass">
+                        <strong>8</strong>
+                        <span>categorias</span>
+                    </div>
+                    <div class="metrica glass">
+                        <strong>100%</strong>
+                        <span>rastreável</span>
+                    </div>
+                </div>
+            </aside>
 
-                <label for="emailCidadao">E-mail:</label>
-                <input id="emailCidadao" name="email" type="email" autocomplete="email"
-                    placeholder="Ex.: joaoexemplo@gmail.com" required>
+            <div class="auth-painel">
+                <form id="loginCidadao" class="login-form glass" data-form="cidadao">
+                    <img class="logo-form" src="../../assets/img/logo-inovarc.png" alt="">
+                    <p class="eyebrow">Área do cidadão</p>
+                    <h2>Que bom ter você aqui.</h2>
+                    <p class="form-apoio">Acesse sua conta para cuidar da sua cidade.</p>
 
-                <label for="senhaCidadao">Senha:</label>
-                <input id="senhaCidadao" name="senha" type="password" autocomplete="current-password"
-                    maxlength="72" placeholder="Sua senha" required>
+                    <div class="campo">
+                        <label for="emailCidadao">Email</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-email"></use></svg>
+                            <input id="emailCidadao" name="email" type="email" autocomplete="email"
+                                placeholder="seu@email.com" required>
+                        </div>
+                    </div>
 
-                <button class="btn-login" type="submit">Entrar</button>
-                <span class="separador">ou</span>
-                <button class="btn-google" type="button" data-google="cidadao">
-                    <svg aria-hidden="true"><use href="#icone-google"></use></svg>
-                    Entrar com Google
-                </button>
-                <a href="#" class="esqueci" data-esqueci>Esqueci minha senha</a>
-                <a href="#" class="cadastrar" data-abrir-cadastro="cidadao">Cadastre-se</a>
-            </form>
+                    <div class="campo">
+                        <label for="senhaCidadao">Senha</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="senhaCidadao" name="senha" type="password" autocomplete="current-password"
+                                maxlength="72" placeholder="••••••••" required>
+                        </div>
+                    </div>
 
-            <form id="loginAdmin" class="login-form" data-form="admin">
-                <img src="../../assets/img/painel.png" alt="" class="imagem-formulario">
-                <h2>Painel Administrativo</h2>
-                <p>Acesso restrito para gestores.</p>
+                    <button class="btn btn-primario btn-bloco" type="submit">
+                        Entrar
+                        <svg width="16" height="16" aria-hidden="true"><use href="#icone-entrar"></use></svg>
+                    </button>
+                    <span class="separador">ou</span>
+                    <button class="btn btn-google" type="button" data-google="cidadao">
+                        <svg aria-hidden="true"><use href="#icone-google"></use></svg>
+                        Entrar com Google
+                    </button>
+                    <a href="#" class="esqueci" data-esqueci>Esqueci minha senha</a>
+                    <p class="troca-form">
+                        Não tem uma conta?
+                        <a href="#" data-abrir-cadastro="cidadao">Cadastre-se</a>
+                    </p>
+                </form>
 
-                <label for="emailLoginAdmin">E-mail institucional:</label>
-                <input id="emailLoginAdmin" name="email" type="email" autocomplete="username"
-                    placeholder="nome@instituicao.gov.br" required>
+                <aside class="card-ajuda glass" data-ajuda="cidadao">
+                    <span class="icone-caixa cidadao" aria-hidden="true">
+                        <svg width="22" height="22"><use href="#icone-usuario"></use></svg>
+                    </span>
+                    <div>
+                        <strong>Primeira vez aqui?</strong>
+                        <p>Crie sua conta gratuitamente e comece a reportar problemas na sua cidade em segundos.</p>
+                    </div>
+                </aside>
 
-                <label for="senhaAdmin">Senha:</label>
-                <input id="senhaAdmin" name="senha" type="password" autocomplete="current-password"
-                    maxlength="72" placeholder="Sua senha" required>
+                <form id="loginAdmin" class="login-form glass" data-form="admin">
+                    <div class="icone-caixa gestor icone-form" aria-hidden="true">
+                        <svg width="20" height="20"><use href="#icone-predio"></use></svg>
+                    </div>
+                    <p class="eyebrow">Portal administrativo</p>
+                    <h2>Bem-vindo de volta.</h2>
+                    <p class="form-apoio">Entre com as credenciais da sua organização.</p>
 
-                <button class="btn-login" type="submit">Entrar</button>
-                <span class="separador">ou</span>
-                <button class="btn-google" type="button" data-google="admin">
-                    <svg aria-hidden="true"><use href="#icone-google"></use></svg>
-                    Entrar com Google
-                </button>
-                <a href="#" class="esqueci" data-esqueci>Esqueci minha senha</a>
-                <a href="#" class="cadastrar" data-abrir-cadastro="admin">Faça seu cadastro</a>
-            </form>
+                    <div class="campo">
+                        <label for="emailLoginAdmin">E-mail institucional</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-email"></use></svg>
+                            <input id="emailLoginAdmin" name="email" type="email" autocomplete="username"
+                                placeholder="nome@instituicao.gov.br" required>
+                        </div>
+                    </div>
 
-            <form id="cadastroCidadao" class="login-form" data-form="cadastro-cidadao">
-                <img src="../../assets/img/cidadao.png" alt="" class="imagem-formulario">
-                <h2>Cadastro Cidadão</h2>
-                <p>Crie sua conta para acompanhar suas solicitações.</p>
+                    <div class="campo">
+                        <div class="campo-linha">
+                            <label for="senhaAdmin">Senha</label>
+                            <a href="#" class="esqueci-inline" data-esqueci>Esqueci minha senha</a>
+                        </div>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="senhaAdmin" name="senha" type="password" autocomplete="current-password"
+                                maxlength="72" placeholder="••••••••" required>
+                        </div>
+                    </div>
 
-                <label for="nomeCidadao">Nome completo:</label>
-                <input id="nomeCidadao" name="nome" type="text" autocomplete="name"
-                    minlength="2" maxlength="120" placeholder="Seu nome completo" required>
+                    <button class="btn btn-primario btn-bloco" type="submit">
+                        Entrar no painel
+                        <svg width="16" height="16" aria-hidden="true"><use href="#icone-entrar"></use></svg>
+                    </button>
+                    <span class="separador">ou</span>
+                    <button class="btn btn-google" type="button" data-google="admin">
+                        <svg aria-hidden="true"><use href="#icone-google"></use></svg>
+                        Entrar com Google
+                    </button>
+                    <p class="troca-form">
+                        Sua organização ainda não está cadastrada?
+                        <a href="#" data-abrir-cadastro="admin">Criar acesso</a>
+                    </p>
+                </form>
 
-                <label for="emailCadastroCidadao">E-mail:</label>
-                <input id="emailCadastroCidadao" name="email" type="email" autocomplete="email"
-                    placeholder="seuemail@exemplo.com" required>
+                <form id="cadastroCidadao" class="login-form glass" data-form="cadastro-cidadao">
+                    <img class="logo-form" src="../../assets/img/logo-inovarc.png" alt="">
+                    <p class="eyebrow">Comece agora</p>
+                    <h2>Crie sua conta.</h2>
+                    <p class="form-apoio">Leva menos de um minuto.</p>
 
-                <label for="senhaCadastroCidadao">Senha:</label>
-                <input id="senhaCadastroCidadao" name="senha" type="password" autocomplete="new-password"
-                    minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres, com letras e números" required>
+                    <div class="campo">
+                        <label for="nomeCidadao">Nome completo</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-usuario"></use></svg>
+                            <input id="nomeCidadao" name="nome" type="text" autocomplete="name"
+                                minlength="2" maxlength="120" placeholder="Seu nome" required>
+                        </div>
+                    </div>
 
-                <label for="confirmarSenhaCidadao">Confirme sua senha:</label>
-                <input id="confirmarSenhaCidadao" name="confirmarSenha" type="password" autocomplete="new-password"
-                    minlength="8" maxlength="72" placeholder="Digite a senha novamente" required>
+                    <div class="campo">
+                        <label for="emailCadastroCidadao">Email</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-email"></use></svg>
+                            <input id="emailCadastroCidadao" name="email" type="email" autocomplete="email"
+                                placeholder="seu@email.com" required>
+                        </div>
+                    </div>
 
-                <button class="btn-login" type="submit">Criar conta</button>
-                <span class="separador">ou</span>
-                <button class="btn-google" type="button" data-google="cidadao">
-                    <svg aria-hidden="true"><use href="#icone-google"></use></svg>
-                    Cadastrar com Google
-                </button>
-            </form>
+                    <div class="campo">
+                        <label for="senhaCadastroCidadao">Senha</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="senhaCadastroCidadao" name="senha" type="password" autocomplete="new-password"
+                                minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required>
+                        </div>
+                    </div>
 
-            <form id="cadastroAdmin" class="login-form" data-form="cadastro-admin">
-                <img src="../../assets/img/painel.png" alt="" class="imagem-formulario">
-                <h2>CADASTRO</h2>
-                <p>Informe os dados da instituição e do responsável.</p>
+                    <div class="campo">
+                        <label for="confirmarSenhaCidadao">Confirmar senha</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="confirmarSenhaCidadao" name="confirmarSenha" type="password" autocomplete="new-password"
+                                minlength="8" maxlength="72" placeholder="Digite a senha novamente" required>
+                        </div>
+                    </div>
 
-                <label for="instituicaoAdmin">Nome da instituição:</label>
-                <input id="instituicaoAdmin" name="instituicao" type="text"
-                    minlength="2" maxlength="150" placeholder="Nome da prefeitura ou órgão" required>
+                    <button class="btn btn-primario btn-bloco" type="submit">Criar conta</button>
+                    <span class="separador">ou</span>
+                    <button class="btn btn-google" type="button" data-google="cidadao">
+                        <svg aria-hidden="true"><use href="#icone-google"></use></svg>
+                        Cadastrar com Google
+                    </button>
+                    <p class="troca-form">
+                        Já tem uma conta?
+                        <a href="#" data-abrir-login="cidadao">Faça login</a>
+                    </p>
+                </form>
 
-                <label for="cnpjCadastroAdmin">CNPJ:</label>
-                <input id="cnpjCadastroAdmin" name="cnpj" type="text" autocomplete="off" inputmode="numeric"
-                    maxlength="18" placeholder="00.000.000/0000-00" required>
+                <aside class="card-ajuda glass" data-ajuda="cadastro-cidadao">
+                    <div>
+                        <strong>Com sua conta você pode:</strong>
+                        <div class="chips" style="margin-top: 12px">
+                            <span class="chip"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Reportar rápido</span>
+                            <span class="chip"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Acompanhar status</span>
+                            <span class="chip"><svg aria-hidden="true"><use href="#icone-check"></use></svg> Ver histórico</span>
+                        </div>
+                    </div>
+                </aside>
 
-                <label for="responsavelAdmin">Nome do responsável:</label>
-                <input id="responsavelAdmin" name="responsavel" type="text" autocomplete="name"
-                    minlength="2" maxlength="120" placeholder="Nome completo" required>
+                <form id="cadastroAdmin" class="login-form glass" data-form="cadastro-admin">
+                    <div class="icone-caixa gestor icone-form" aria-hidden="true">
+                        <svg width="20" height="20"><use href="#icone-predio"></use></svg>
+                    </div>
+                    <p class="eyebrow">Cadastro institucional</p>
+                    <h2>Cadastrar organização.</h2>
+                    <p class="form-apoio">Informe os dados da instituição e do responsável.</p>
 
-                <label for="emailAdmin">E-mail institucional:</label>
-                <input id="emailAdmin" name="email" type="email" autocomplete="email"
-                    placeholder="nome@instituicao.gov.br" required>
+                    <div class="campo">
+                        <label for="instituicaoAdmin">Nome da instituição</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-predio"></use></svg>
+                            <input id="instituicaoAdmin" name="instituicao" type="text"
+                                minlength="2" maxlength="150" placeholder="Prefeitura ou órgão" required>
+                        </div>
+                    </div>
 
-                <label for="senhaCadastroAdmin">Senha:</label>
-                <input id="senhaCadastroAdmin" name="senha" type="password" autocomplete="new-password"
-                    minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres, com letras e números" required>
+                    <div class="campo">
+                        <label for="cnpjCadastroAdmin">CNPJ</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-predio"></use></svg>
+                            <input id="cnpjCadastroAdmin" name="cnpj" type="text" autocomplete="off" inputmode="numeric"
+                                maxlength="18" placeholder="00.000.000/0000-00" required>
+                        </div>
+                    </div>
 
-                <label for="confirmarSenhaAdmin">Confirme sua senha:</label>
-                <input id="confirmarSenhaAdmin" name="confirmarSenha" type="password" autocomplete="new-password"
-                    minlength="8" maxlength="72" placeholder="Digite a senha novamente" required>
+                    <div class="campo">
+                        <label for="responsavelAdmin">Nome do responsável</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-usuario"></use></svg>
+                            <input id="responsavelAdmin" name="responsavel" type="text" autocomplete="name"
+                                minlength="2" maxlength="120" placeholder="Nome completo" required>
+                        </div>
+                    </div>
 
-                <button class="btn-login" type="submit">Solicitar cadastro</button>
-            </form>
+                    <div class="campo">
+                        <label for="emailAdmin">E-mail institucional</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-email"></use></svg>
+                            <input id="emailAdmin" name="email" type="email" autocomplete="email"
+                                placeholder="nome@instituicao.gov.br" required>
+                        </div>
+                    </div>
 
-            <form id="novaSenha" class="login-form" data-form="nova-senha">
-                <img src="../../assets/img/cidadao.png" alt="" class="imagem-formulario">
-                <h2>Nova senha</h2>
-                <p>Escolha uma nova senha para sua conta.</p>
+                    <div class="campo">
+                        <label for="senhaCadastroAdmin">Senha</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="senhaCadastroAdmin" name="senha" type="password" autocomplete="new-password"
+                                minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required>
+                        </div>
+                    </div>
 
-                <label for="senhaNova">Nova senha:</label>
-                <input id="senhaNova" name="senha" type="password" autocomplete="new-password"
-                    minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres, com letras e números" required>
+                    <div class="campo">
+                        <label for="confirmarSenhaAdmin">Confirmar senha</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="confirmarSenhaAdmin" name="confirmarSenha" type="password" autocomplete="new-password"
+                                minlength="8" maxlength="72" placeholder="Digite a senha novamente" required>
+                        </div>
+                    </div>
 
-                <label for="confirmarSenhaNova">Confirme a nova senha:</label>
-                <input id="confirmarSenhaNova" name="confirmarSenha" type="password" autocomplete="new-password"
-                    minlength="8" maxlength="72" placeholder="Digite a senha novamente" required>
+                    <button class="btn btn-primario btn-bloco" type="submit">Solicitar cadastro</button>
+                    <p class="troca-form">
+                        Já tem acesso?
+                        <a href="#" data-abrir-login="admin">Entrar no painel</a>
+                    </p>
+                </form>
 
-                <button class="btn-login" type="submit">Salvar nova senha</button>
-            </form>
+                <form id="novaSenha" class="login-form glass" data-form="nova-senha">
+                    <img class="logo-form" src="../../assets/img/logo-inovarc.png" alt="">
+                    <p class="eyebrow">Segurança</p>
+                    <h2>Nova senha</h2>
+                    <p class="form-apoio">Escolha uma nova senha para sua conta.</p>
+
+                    <div class="campo">
+                        <label for="senhaNova">Nova senha</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="senhaNova" name="senha" type="password" autocomplete="new-password"
+                                minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="confirmarSenhaNova">Confirme a nova senha</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="confirmarSenhaNova" name="confirmarSenha" type="password" autocomplete="new-password"
+                                minlength="8" maxlength="72" placeholder="Digite a senha novamente" required>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primario btn-bloco" type="submit">Salvar nova senha</button>
+                </form>
+            </div>
         </div>
     </section>
 </body>

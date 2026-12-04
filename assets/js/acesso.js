@@ -17,9 +17,27 @@ document.querySelectorAll("img").forEach((imagem) => {
 });
 
 
+function modoDoFormulario(idFormulario) {
+    if (idFormulario === "loginAdmin" || idFormulario === "cadastroAdmin") {
+        return idFormulario === "cadastroAdmin" ? "cadastro-admin" : "admin";
+    }
+
+    if (idFormulario === "cadastroCidadao") {
+        return "cadastro-cidadao";
+    }
+
+    return "cidadao";
+}
+
 function mostrarFormulario(idFormulario) {
     formularios.forEach((formulario) => {
         formulario.classList.toggle("ativo", formulario.id === idFormulario);
+    });
+
+    document.querySelectorAll("[data-ajuda]").forEach((bloco) => {
+        const formulario = document.getElementById(idFormulario);
+        const chave = formulario ? formulario.dataset.form : "";
+        bloco.classList.toggle("ativo", bloco.dataset.ajuda === chave);
     });
 }
 
@@ -27,6 +45,7 @@ function abrirPainel(idFormulario) {
     escolha.classList.add("esconder");
     login.classList.add("mostrar");
     login.setAttribute("aria-hidden", "false");
+    login.dataset.modo = modoDoFormulario(idFormulario);
     overlay.classList.add("ativo");
     mostrarFormulario(idFormulario);
 }
@@ -35,12 +54,14 @@ function fecharPainel() {
     escolha.classList.remove("esconder");
     login.classList.remove("mostrar");
     login.setAttribute("aria-hidden", "true");
+    login.dataset.modo = "cidadao";
     overlay.classList.remove("ativo");
     mostrarFormulario("");
 }
 
 document.querySelectorAll("[data-abrir-login]").forEach((botao) => {
-    botao.addEventListener("click", () => {
+    botao.addEventListener("click", (evento) => {
+        evento.preventDefault();
         tipoAcessoAtual = botao.dataset.abrirLogin;
         abrirPainel(tipoAcessoAtual === "cidadao" ? "loginCidadao" : "loginAdmin");
     });
@@ -49,7 +70,8 @@ document.querySelectorAll("[data-abrir-login]").forEach((botao) => {
 document.querySelectorAll("[data-abrir-cadastro]").forEach((link) => {
     link.addEventListener("click", (evento) => {
         evento.preventDefault();
-        abrirPainel(link.dataset.abrirCadastro === "cidadao" ? "cadastroCidadao" : "cadastroAdmin");
+        tipoAcessoAtual = link.dataset.abrirCadastro;
+        abrirPainel(tipoAcessoAtual === "cidadao" ? "cadastroCidadao" : "cadastroAdmin");
     });
 });
 
@@ -63,8 +85,6 @@ document.getElementById("voltar").addEventListener("click", () => {
         fecharPainel();
     }
 });
-
-overlay.addEventListener("click", fecharPainel);
 
 document.addEventListener("keydown", (evento) => {
     if (evento.key === "Escape" && login.classList.contains("mostrar")) {

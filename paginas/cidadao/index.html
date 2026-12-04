@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#172D4B">
+    <meta name="theme-color" content="#f2f6f7">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>Minhas solicitações - Inovarc</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/cidadao.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"
         integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"
         crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
@@ -19,11 +21,11 @@
     <script src="../../assets/js/ocorrencias.js" defer></script>
     <script src="../../assets/js/cidadao.js" defer></script>
 </head>
-<body class="aguardando-acesso">
+<body class="shell aguardando-acesso">
     <header class="cabecalho">
-        <img src="../../assets/img/logo2.png" alt="Logo Inovarc" class="logo">
+        <img src="../../assets/img/logo-inovarc.png" alt="Logo Inovarc" class="logo">
         <div class="titulo">
-            <h1>Área do Cidadão</h1>
+            <h1>Área do cidadão</h1>
             <p>Relate e acompanhe suas solicitações</p>
         </div>
         <div class="acoes-topo">
@@ -38,7 +40,7 @@
             <button type="button" class="aba" data-aba="lista">Minhas solicitações</button>
         </nav>
 
-        <section id="painelRelato" class="painel">
+        <section id="painelRelato" class="painel glass">
             <h2>Registrar ocorrência</h2>
             <p class="ajuda">Descreva o problema, informe o local e envie até 5 fotos.</p>
 
@@ -70,7 +72,7 @@
             </form>
         </section>
 
-        <section id="painelLista" class="painel" hidden>
+        <section id="painelLista" class="painel glass" hidden>
             <h2>Minhas solicitações</h2>
             <p class="ajuda">Acompanhe o status das ocorrências que você registrou.</p>
             <div id="listaOcorrencias" class="lista-ocorrencias"></div>

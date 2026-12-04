@@ -1,125 +1,107 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    min-height: 100vh;
-    background: #babcc7;
-    color: #172D4B;
-    font-family: "Lexend", sans-serif;
-}
-
-.aguardando-acesso {
-    visibility: hidden;
-}
-
 .cabecalho {
     display: flex;
-    min-height: 80px;
-    padding: 12px 24px;
+    min-height: 4.75rem;
+    padding: 0.85rem var(--espaco-pagina);
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    background: #172D4B;
-    color: #fff;
+    gap: 1rem;
+    background: rgb(255 255 255 / 78%);
+    border-bottom: 1px solid rgb(255 255 255 / 80%);
+    box-shadow: 0 10px 40px rgb(26 82 117 / 6%);
+    backdrop-filter: blur(18px);
 }
 
 .logo {
-    width: 50px;
-    height: 50px;
+    width: 2.75rem;
+    height: 2.75rem;
     object-fit: contain;
 }
 
 .titulo h1 {
-    font-size: 1.4rem;
+    margin: 0;
+    color: var(--cor-titulo);
+    font-size: 1.2rem;
+    font-weight: 600;
 }
 
 .titulo p {
-    margin-top: 4px;
-    color: rgb(255 255 255 / 75%);
-    font-size: 0.9rem;
+    margin: 0.2rem 0 0;
+    color: var(--cor-muted);
+    font-size: 0.85rem;
 }
 
 .acoes-topo {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 0.85rem;
 }
 
 .acoes-topo a {
-    color: #fff;
+    color: var(--cor-azul-suave);
     font-weight: 600;
     text-decoration: none;
 }
 
 .perfil {
-    display: flex;
-    width: 42px;
-    height: 42px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #F2B705;
-    color: #172D4B;
+    display: grid;
+    width: 2.6rem;
+    height: 2.6rem;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--cor-icone-cidadao-bg);
+    color: var(--cor-verde-forte);
     font-weight: 700;
 }
 
 .container {
-    width: min(100% - 32px, 820px);
-    margin: 24px auto 40px;
+    width: min(100% - (var(--espaco-pagina) * 2), 52rem);
+    margin: 1.5rem auto 2.5rem;
 }
 
 .abas {
-    display: flex;
-    margin-bottom: 16px;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
 }
 
 .aba {
-    flex: 1;
-    min-height: 46px;
-    border: 0;
-    border-radius: 12px;
-    background: #224e8c;
-    color: #fff;
+    min-height: 2.9rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 55%);
+    color: var(--cor-azul-suave);
     cursor: pointer;
-    font: inherit;
     font-weight: 600;
 }
 
 .aba.ativa {
-    background: #172D4B;
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
 }
 
 .painel {
-    padding: 24px;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 3px 10px rgb(0 0 0 / 8%);
+    padding: 1.5rem;
 }
 
 .painel h2 {
-    margin-bottom: 8px;
-    border-bottom: 2px solid #F2B705;
-    padding-bottom: 10px;
+    margin: 0 0 0.5rem;
+    color: var(--cor-titulo);
+    font-size: 1.4rem;
 }
 
 .ajuda {
-    margin-bottom: 20px;
-    color: #555;
-    font-size: 0.95rem;
+    margin: 0 0 1.25rem;
+    color: var(--cor-muted-2);
 }
 
 form {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    gap: 0.85rem;
 }
 
 label {
-    margin: 0 0 6px;
-    color: #0A4F8A;
+    color: var(--cor-azul-suave);
     font-size: 0.9rem;
     font-weight: 600;
 }
@@ -128,65 +110,65 @@ input,
 select,
 textarea {
     width: 100%;
-    margin-bottom: 14px;
-    padding: 12px 14px;
-    border: 2px solid #252424;
-    border-radius: 10px;
-    font: inherit;
+    min-height: 3rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-campo);
+    background: rgb(255 255 255 / 85%);
+    color: var(--cor-titulo);
 }
 
 textarea {
+    min-height: 8rem;
     resize: vertical;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: #37B89B;
+    border-color: var(--cor-azul-claro);
     outline: none;
-    box-shadow: 0 0 0 3px rgb(55 184 155 / 15%);
+    box-shadow: 0 0 0 4px rgb(74 144 176 / 10%);
 }
 
 .linha-gps {
     display: flex;
-    margin-bottom: 14px;
     align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
     flex-wrap: wrap;
 }
 
 #usarGps {
-    min-height: 42px;
-    padding: 10px 16px;
+    min-height: 2.7rem;
+    padding: 0.7rem 1rem;
     border: 0;
-    border-radius: 10px;
-    background: #2e85a4;
-    color: #fff;
+    border-radius: var(--raio-botao);
+    background: var(--cor-azul-claro);
+    color: var(--cor-branco);
     cursor: pointer;
-    font: inherit;
     font-weight: 600;
 }
 
 #statusGps {
-    color: #555;
+    color: var(--cor-muted-2);
     font-size: 0.9rem;
 }
 
 .lista-fotos {
     display: flex;
-    margin: 0 0 16px;
+    margin: 0;
     padding: 0;
-    gap: 10px;
+    gap: 0.65rem;
     flex-wrap: wrap;
     list-style: none;
 }
 
 .lista-fotos li {
-    width: 88px;
-    height: 88px;
+    width: 5.5rem;
+    height: 5.5rem;
     overflow: hidden;
-    border-radius: 10px;
-    background: #F5F7FA;
+    border-radius: 0.9rem;
+    background: #edf3f5;
 }
 
 .lista-fotos img {
@@ -196,14 +178,14 @@ textarea:focus {
 }
 
 .btn-enviar {
-    min-height: 48px;
+    min-height: 3rem;
     border: 0;
-    border-radius: 10px;
-    background: #172D4B;
-    color: #fff;
+    border-radius: var(--raio-botao);
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
     cursor: pointer;
-    font: inherit;
     font-weight: 700;
+    box-shadow: var(--sombra-botao);
 }
 
 .btn-enviar:disabled {
@@ -212,50 +194,48 @@ textarea:focus {
 }
 
 .lista-ocorrencias {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    gap: 0.85rem;
 }
 
 .item-ocorrencia {
-    padding: 16px;
-    border-radius: 10px;
-    background: #F5F7FA;
+    padding: 1rem 1.1rem;
+    border-radius: 1.1rem;
+    background: rgb(255 255 255 / 70%);
+    border: 1px solid rgb(255 255 255 / 80%);
 }
 
 .item-ocorrencia strong {
     display: block;
-    margin-bottom: 6px;
-    color: #172D4B;
+    color: var(--cor-titulo);
 }
 
 .item-ocorrencia p {
-    margin-top: 6px;
-    color: #333;
+    margin-top: 0.4rem;
+    color: var(--cor-muted-2);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
 .selo-status {
     display: inline-block;
-    margin-top: 8px;
-    padding: 4px 10px;
+    margin-top: 0.7rem;
+    padding: 0.3rem 0.7rem;
     border-radius: 999px;
-    background: #172D4B;
-    color: #fff;
-    font-size: 0.8rem;
+    background: var(--cor-icone-gestor-bg);
+    color: var(--cor-azul);
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
 .vazio {
-    color: #555;
+    color: var(--cor-muted);
     text-align: center;
 }
 
 @media (max-width: 700px) {
     .cabecalho {
         flex-wrap: wrap;
-        height: auto;
     }
 
     .titulo {
