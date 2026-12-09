@@ -1,19 +1,33 @@
+body.shell {
+    padding-inline: 0.75rem;
+}
+
 .landing {
+    display: flex;
     width: min(100% - (var(--espaco-pagina) * 2), var(--largura-conteudo));
+    height: 100dvh;
     margin: 0 auto;
-    padding: 2.5rem 0 3rem;
+    padding: clamp(0.75rem, 2vh, 1.5rem) clamp(1rem, 2.5vw, 1.75rem);
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.75rem, 2vh, 1.5rem);
+    overflow: visible;
 }
 
 .landing-cabecalho {
     max-width: 48rem;
-    margin: 0 auto 3rem;
+    margin: 0 auto;
     text-align: center;
+}
+
+.landing-cabecalho .titulo-display {
+    font-size: clamp(1.7rem, 3.6vh, 3.2rem);
 }
 
 .logo-marca {
     width: auto;
-    height: 4.5rem;
-    margin: 0 auto 2rem;
+    height: clamp(2.8rem, 7vh, 4rem);
+    margin: 0 auto clamp(0.6rem, 1.5vh, 1.1rem);
     object-fit: contain;
 }
 
@@ -23,36 +37,51 @@
 }
 
 .landing-cabecalho .eyebrow {
-    margin-bottom: 1rem;
+    margin-bottom: clamp(0.4rem, 1vh, 0.75rem);
 }
 
 .landing-subtitulo {
     max-width: 40rem;
-    margin: 1.25rem auto 0;
+    margin: clamp(0.5rem, 1.2vh, 0.9rem) auto 0;
+    font-size: clamp(0.9rem, 2vh, 1.05rem);
 }
 
 .grade-acesso {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 1.25rem 0.75rem 1.75rem;
+    overflow: visible;
 }
 
 .card-acesso {
     display: flex;
-    min-height: 100%;
-    padding: 2rem;
+    min-height: 0;
+    padding: clamp(1.1rem, 2.2vh, 1.7rem);
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
     cursor: pointer;
-    transition: transform 240ms ease, box-shadow 240ms ease;
+    transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms ease,
+        border-color 280ms ease,
+        background 280ms ease;
 }
 
 .card-acesso:hover,
 .card-acesso:focus-visible {
-    transform: translateY(-0.35rem);
-    box-shadow: 0 28px 90px rgb(26 82 117 / 16%);
+    transform: translateY(-0.35rem) scale(1.015);
+    border-color: rgb(74 144 176 / 45%);
+    background: rgb(255 255 255 / 92%);
+    box-shadow: 0 24px 60px rgb(26 82 117 / 18%);
     outline: none;
+}
+
+.card-acesso:active {
+    transform: translateY(-0.15rem) scale(1.01);
 }
 
 .card-acesso-topo {
@@ -62,37 +91,55 @@
     justify-content: space-between;
 }
 
+.card-acesso .icone-caixa {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-acesso:hover .icone-caixa {
+    transform: scale(1.08);
+}
+
 .card-seta {
     color: #8da1aa;
-    transition: transform 200ms ease;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
 }
 
 .card-acesso:hover .card-seta {
-    transform: translate(0.2rem, -0.2rem);
+    color: var(--cor-azul);
+    transform: translate(0.35rem, -0.35rem);
+}
+
+.card-acesso .chip {
+    transition: transform 240ms ease, background 240ms ease;
+}
+
+.card-acesso:hover .chip {
+    transform: translateY(-2px);
 }
 
 .card-acesso h2 {
-    margin: 2rem 0 0;
+    margin: clamp(0.8rem, 2vh, 1.4rem) 0 0;
     color: var(--cor-titulo-suave);
-    font-size: 1.5rem;
+    font-size: clamp(1.2rem, 2.4vh, 1.45rem);
     font-weight: 600;
     letter-spacing: -0.03em;
 }
 
 .card-acesso p {
     max-width: 28rem;
-    margin: 0.75rem 0 0;
+    margin: 0.55rem 0 0;
     color: var(--cor-muted-2);
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: clamp(0.85rem, 1.8vh, 0.95rem);
+    line-height: 1.5;
 }
 
 .card-acesso .chips {
-    margin-top: 1.75rem;
+    margin-top: auto;
+    padding-top: clamp(0.7rem, 1.8vh, 1.2rem);
 }
 
 .landing-rodape {
-    margin: 2.5rem 0 0;
+    margin: 0;
     color: #8aa0aa;
     font-size: 0.75rem;
     text-align: center;
@@ -109,37 +156,76 @@
 .auth {
     display: none;
     width: min(100% - (var(--espaco-pagina) * 2), var(--largura-conteudo));
+    height: 100dvh;
     margin: 0 auto;
-    padding: 1.25rem 0 3rem;
+    padding: 0.75rem 0.5rem 1rem;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .auth.mostrar {
-    display: block;
+    display: flex;
 }
 
 .auth-topo {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
 }
 
 .auth-conteudo {
     display: grid;
-    gap: 2rem;
-    align-items: start;
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 0.5rem;
+    overflow: hidden;
 }
 
 .auth[data-modo="admin"] .auth-conteudo,
 .auth[data-modo="cadastro-admin"] .auth-conteudo {
     grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    min-height: calc(100vh - 8rem);
+}
+
+.auth[data-modo="cadastro-admin"] .auth-conteudo,
+.auth[data-modo="cadastro-cidadao"] .auth-conteudo,
+.auth[data-modo="nova-senha"] .auth-conteudo {
+    overflow: hidden;
+}
+
+.auth[data-modo="cadastro-admin"] .auth-painel,
+.auth[data-modo="cadastro-cidadao"] .auth-painel {
+    overflow: hidden;
+}
+
+.auth[data-modo="cadastro-admin"] .login-form.ativo,
+.auth[data-modo="cadastro-cidadao"] .login-form.ativo,
+.auth[data-modo="nova-senha"] .login-form.ativo {
+    overflow: hidden;
+    gap: 0.4rem;
+    padding: 1rem;
+}
+
+.auth[data-modo="cadastro-admin"] .campo input,
+.auth[data-modo="cadastro-cidadao"] .campo input,
+.auth[data-modo="nova-senha"] .campo input {
+    min-height: 2.5rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+}
+
+.auth[data-modo="cadastro-admin"] .btn,
+.auth[data-modo="cadastro-cidadao"] .btn,
+.auth[data-modo="nova-senha"] .btn {
+    min-height: 2.5rem;
 }
 
 .auth-destaque {
     display: none;
-    padding: 2rem;
+    padding: clamp(1rem, 2.2vh, 1.6rem);
 }
 
 .auth[data-modo="admin"] .auth-destaque,
@@ -151,13 +237,13 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin: 0 0 1.5rem;
-    padding: 0.5rem 1rem;
+    margin: 0 0 clamp(0.6rem, 1.5vh, 1rem);
+    padding: 0.45rem 0.85rem;
     border: 1px solid rgb(26 82 117 / 10%);
     border-radius: var(--raio-chip);
     background: rgb(255 255 255 / 60%);
     color: var(--cor-azul);
-    font-size: 0.875rem;
+    font-size: 0.8rem;
     font-weight: 500;
 }
 
@@ -166,42 +252,44 @@
 }
 
 .titulo-destaque {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(1.45rem, 3.4vh, 2.5rem);
 }
 
 .auth-destaque .texto-apoio {
-    margin-top: 1.25rem;
+    margin-top: 0.75rem;
+    font-size: clamp(0.9rem, 1.9vh, 1.05rem);
 }
 
 .metricas {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-top: 2.5rem;
+    gap: 0.65rem;
+    margin-top: clamp(0.9rem, 2.2vh, 1.5rem);
 }
 
 .metrica {
-    padding: 1.1rem;
+    padding: clamp(0.7rem, 1.6vh, 1rem);
 }
 
 .metrica strong {
     display: block;
     color: var(--cor-azul);
-    font-size: 1.4rem;
+    font-size: clamp(1.1rem, 2.4vh, 1.35rem);
 }
 
 .metrica span {
     display: block;
-    margin-top: 0.25rem;
+    margin-top: 0.2rem;
     color: var(--cor-muted-2);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
 }
 
 .auth-painel {
     width: min(100%, 28rem);
     margin: 0 auto;
     display: grid;
-    gap: 1rem;
+    gap: 0.75rem;
+    min-height: 0;
 }
 
 .auth[data-modo="admin"] .auth-painel,
@@ -212,13 +300,28 @@
 
 .login-form {
     display: none;
-    padding: 2rem;
+    padding: clamp(1.1rem, 2.4vh, 1.6rem);
     flex-direction: column;
-    gap: 0.9rem;
+    gap: clamp(0.45rem, 1.2vh, 0.7rem);
+    min-height: 0;
 }
 
 .login-form.ativo {
     display: flex;
+}
+
+.auth[data-modo="admin"] .login-form.ativo {
+    overflow: hidden;
+}
+
+.auth[data-modo="admin"] .campo input {
+    min-height: 2.85rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.auth[data-modo="admin"] .btn {
+    min-height: 2.85rem;
 }
 
 .logo-form {
@@ -236,9 +339,9 @@
 }
 
 .login-form h2 {
-    margin: 0.35rem 0 0;
+    margin: 0.2rem 0 0;
     color: var(--cor-titulo);
-    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-size: clamp(1.35rem, 2.8vh, 1.85rem);
     font-weight: 600;
     letter-spacing: -0.035em;
 }
@@ -343,14 +446,40 @@
 }
 
 @media (max-width: 900px) {
+    .landing {
+        justify-content: flex-start;
+        gap: 0.6rem;
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+
     .grade-acesso {
         grid-template-columns: 1fr;
+        padding: 0.4rem 0.35rem 0.6rem;
+        gap: 0.55rem;
+    }
+
+    .card-acesso {
+        padding: 0.9rem;
+    }
+
+    .card-acesso h2 {
+        margin-top: 0.55rem;
+    }
+
+    .card-acesso .chips {
+        padding-top: 0.55rem;
+    }
+
+    .auth.mostrar {
+        display: flex;
+        overflow: hidden;
     }
 
     .auth[data-modo="admin"] .auth-conteudo,
     .auth[data-modo="cadastro-admin"] .auth-conteudo {
         grid-template-columns: 1fr;
-        min-height: auto;
+        overflow: hidden;
     }
 
     .auth-destaque {
@@ -365,14 +494,6 @@
 }
 
 @media (max-width: 560px) {
-    .landing {
-        padding-top: 1.5rem;
-    }
-
-    .card-acesso {
-        padding: 1.5rem;
-    }
-
     .login-form {
         padding: 1.5rem;
     }

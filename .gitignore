@@ -3,3 +3,4 @@
 client_secret_*.json
 node_modules/
 supabase/
+docs/

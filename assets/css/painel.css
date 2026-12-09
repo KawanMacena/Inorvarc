@@ -1,8 +1,9 @@
 .header {
     display: flex;
+    flex: 0 0 auto;
     width: 100%;
-    min-height: 5rem;
-    padding: 0.9rem var(--espaco-pagina);
+    min-height: 4.25rem;
+    padding: 0.7rem var(--espaco-pagina);
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
@@ -99,21 +100,27 @@
 }
 
 .container {
+    display: flex;
     width: min(100% - (var(--espaco-pagina) * 2), 75rem);
+    flex: 1 1 auto;
+    min-height: 0;
     margin: 0 auto;
-    padding: 1.5rem 0 2.5rem;
+    padding: 0.85rem 0 1rem;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .cards {
     display: grid;
+    flex: 0 0 auto;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
 }
 
 .card {
-    padding: 1.25rem;
-    border-radius: 1.2rem;
+    padding: 0.85rem 1rem;
+    border-radius: 1.1rem;
     background: rgb(255 255 255 / 82%);
     border: 1px solid rgb(255 255 255 / 80%);
     box-shadow: 0 12px 40px rgb(26 82 117 / 8%);
@@ -128,15 +135,15 @@
 }
 
 .card h3 {
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.45rem;
     color: var(--cor-texto);
-    font-size: 1rem;
+    font-size: 0.9rem;
 }
 
 .card h2 {
     margin: 0;
     color: var(--cor-titulo);
-    font-size: 2rem;
+    font-size: 1.55rem;
 }
 
 .pendente { border-left: 0.45rem solid #e53935; }
@@ -146,18 +153,19 @@
 
 .filtros {
     display: flex;
-    gap: 0.85rem;
-    margin-bottom: 1.25rem;
-    padding: 1rem;
-    border-radius: 1.2rem;
+    flex: 0 0 auto;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+    padding: 0.7rem;
+    border-radius: 1.1rem;
     background: rgb(255 255 255 / 72%);
     border: 1px solid rgb(255 255 255 / 80%);
 }
 
 .filtros input,
 .filtros select {
-    min-height: 3rem;
-    padding: 0.8rem 1rem;
+    min-height: 2.6rem;
+    padding: 0.6rem 0.85rem;
     border: 1px solid var(--cor-borda);
     border-radius: 0.9rem;
     background: var(--cor-branco);
@@ -173,8 +181,8 @@
 }
 
 .btn-limpar {
-    min-height: 3rem;
-    padding: 0.8rem 1rem;
+    min-height: 2.6rem;
+    padding: 0.6rem 0.85rem;
     border: 1px solid var(--cor-borda);
     border-radius: 0.9rem;
     background: var(--cor-branco);
@@ -185,11 +193,26 @@
 }
 
 .tabela {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow: hidden;
-    border-radius: 1.2rem;
+    border-radius: 1.1rem;
     background: rgb(255 255 255 / 88%);
     border: 1px solid rgb(255 255 255 / 80%);
     box-shadow: 0 12px 40px rgb(26 82 117 / 8%);
+}
+
+.tabela table {
+    display: block;
+    max-height: 100%;
+    overflow: hidden;
+}
+
+.tabela thead,
+.tabela tbody {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
 }
 
 table {
@@ -203,17 +226,17 @@ thead {
 }
 
 thead th {
-    padding: 1rem;
+    padding: 0.7rem 0.85rem;
     text-align: left;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     font-weight: 600;
 }
 
 tbody td {
-    padding: 1rem;
+    padding: 0.7rem 0.85rem;
     border-bottom: 1px solid var(--cor-borda-forte);
     color: var(--cor-texto);
-    font-size: 0.95rem;
+    font-size: 0.85rem;
 }
 
 tbody tr:hover {
@@ -245,7 +268,7 @@ tbody a {
     }
 
     .tabela {
-        overflow-x: auto;
+        overflow: hidden;
     }
 }
 
