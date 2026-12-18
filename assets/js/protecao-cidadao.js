@@ -20,6 +20,11 @@ async function protegerPaginaCidadao() {
         return false;
     }
 
+    if (await cadastroAdminAprovado()) {
+        window.location.replace(paginaAcesso + "?mfa=1");
+        return false;
+    }
+
     document.body.classList.remove("aguardando-acesso");
     return true;
 }

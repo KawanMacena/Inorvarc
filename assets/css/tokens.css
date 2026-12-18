@@ -23,6 +23,23 @@
     --cor-perigo: #c62828;
     --cor-aviso: #f2b705;
 
+    --status-pendente: #d93a3a;
+    --status-pendente-bg: #fdecec;
+    --status-analise: #2f6fd6;
+    --status-analise-bg: #e9f0fd;
+    --status-andamento: #d9770b;
+    --status-andamento-bg: #fff2e2;
+    --status-concluido: #3f9a3a;
+    --status-concluido-bg: #e9f6e7;
+
+    --superficie: rgb(255 255 255 / 88%);
+    --superficie-solida: #ffffff;
+    --superficie-suave: #f6f9fa;
+    --sombra-leve: 0 1px 2px rgb(16 47 66 / 6%), 0 8px 24px rgb(16 47 66 / 6%);
+    --sombra-elevada: 0 2px 4px rgb(16 47 66 / 6%), 0 18px 40px rgb(16 47 66 / 12%);
+    --raio-bloco: 1.1rem;
+    --altura-topo: 3.75rem;
+
     --sombra-card: 0 24px 80px rgb(26 82 117 / 11%);
     --sombra-botao: 0 12px 28px rgb(26 82 117 / 20%);
     --raio-card: 2rem;

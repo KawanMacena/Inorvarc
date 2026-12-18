@@ -7,6 +7,22 @@ const nomesDeStatus = {
     concluido: "Concluído"
 };
 
+function seloDeStatus(status) {
+    const selo = document.createElement("span");
+    selo.className = "selo-status status-" + status;
+    selo.textContent = nomesDeStatus[status] || status;
+    return selo;
+}
+
+function iconeSvg(referencia) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true");
+    const uso = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    uso.setAttribute("href", referencia);
+    svg.append(uso);
+    return svg;
+}
+
 function formatarData(dataTexto) {
     return new Date(dataTexto).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 }
@@ -98,6 +114,7 @@ function montarLinhaHistorico(item) {
     status.textContent = nomesDeStatus[item.status_novo] || item.status_novo;
 
     const linha = document.createElement("li");
+    linha.dataset.status = item.status_novo;
     linha.append(status, document.createTextNode(" · "), quando);
 
     if (item.status_anterior) {
@@ -107,6 +124,82 @@ function montarLinhaHistorico(item) {
     }
 
     return linha;
+}
+
+// Monta páginas que cabem na altura de `area` (sem rolagem): cada página
+// recebe itens até a área transbordar.
+function criarPaginacao(area, destino, controles, criarItem) {
+    const anterior = controles.querySelector("[data-anterior]");
+    const proxima = controles.querySelector("[data-proxima]");
+    const resumo = controles.querySelector("[data-resumo]");
+
+    let itens = [];
+    let inicios = [0];
+    let pagina = 0;
+
+    function transbordou() {
+        return area.scrollHeight > area.clientHeight + 1;
+    }
+
+    function desenhar() {
+        const inicio = inicios[pagina];
+        let fim = inicio;
+
+        destino.replaceChildren();
+        while (fim < itens.length) {
+            const elemento = criarItem(itens[fim]);
+            destino.append(elemento);
+            if (fim > inicio && transbordou()) {
+                elemento.remove();
+                break;
+            }
+            fim++;
+        }
+
+        inicios = inicios.slice(0, pagina + 1);
+        inicios.push(fim);
+
+        anterior.disabled = pagina === 0;
+        proxima.disabled = fim >= itens.length;
+        resumo.textContent = (inicio + 1) + "–" + fim + " de " + itens.length;
+        controles.classList.toggle("oculta", pagina === 0 && fim >= itens.length);
+    }
+
+    anterior.addEventListener("click", () => {
+        pagina = Math.max(0, pagina - 1);
+        desenhar();
+    });
+
+    proxima.addEventListener("click", () => {
+        pagina++;
+        desenhar();
+    });
+
+    let espera = null;
+    window.addEventListener("resize", () => {
+        clearTimeout(espera);
+        espera = setTimeout(() => {
+            if (itens.length > 0 && area.clientHeight > 0) {
+                pagina = 0;
+                inicios = [0];
+                desenhar();
+            }
+        }, 150);
+    });
+
+    return {
+        mostrar(lista) {
+            itens = lista;
+            pagina = 0;
+            inicios = [0];
+            if (itens.length === 0) {
+                destino.replaceChildren();
+                controles.classList.add("oculta");
+                return;
+            }
+            desenhar();
+        }
+    };
 }
 
 async function carregarHistorico(idOcorrencia, destino) {

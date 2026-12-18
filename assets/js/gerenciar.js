@@ -2,7 +2,6 @@
 
 const idOcorrencia = Number(new URLSearchParams(window.location.search).get("id"));
 const paginaPainel = "../painel/index.html";
-const chaveEquipe = "equipeOcorrencia:" + idOcorrencia;
 
 const statusAtual = document.querySelector(".status-atual");
 const opcoesStatus = document.querySelectorAll(".opcoes-status button");
@@ -23,6 +22,11 @@ function voltarAoPainel(mensagem) {
 
 function marcarStatus(status) {
     statusAtual.textContent = nomesDeStatus[status];
+    statusAtual.className = "status-atual selo-status status-" + status;
+
+    const seloTitulo = document.getElementById("seloTitulo");
+    seloTitulo.textContent = nomesDeStatus[status];
+    seloTitulo.className = "selo-status status-" + status;
 
     opcoesStatus.forEach((botao) => {
         botao.classList.toggle("selecionado", botao.dataset.status === status);
@@ -41,9 +45,22 @@ function linkDoMapa(localizacao) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(busca);
 }
 
-function mostrarEquipe() {
-    const salva = localStorage.getItem(chaveEquipe);
-    campoEquipe.textContent = salva && salva.trim() !== "" ? salva : "Não atribuída";
+function mostrarEquipe(equipe) {
+    campoEquipe.textContent = equipe ? equipe : "Não atribuída";
+}
+
+function mostrarMapa(ocorrencia) {
+    if (!mapaDisponivel() || !temCoordenadas(ocorrencia.localizacao)) {
+        return;
+    }
+
+    const area = document.getElementById("mapaOcorrencia");
+    area.hidden = false;
+    document.getElementById("semMapa").hidden = true;
+
+    const mapa = criarMapa(area);
+    mapa.setView(coordenadas(ocorrencia.localizacao), 16);
+    marcadorDeStatus(ocorrencia.localizacao, ocorrencia.status_atual).addTo(mapa);
 }
 
 async function mostrarFotos(imagens) {
@@ -93,14 +110,15 @@ function preencherOcorrencia(ocorrencia) {
     }
 
     marcarStatus(ocorrencia.status_atual);
-    mostrarEquipe();
+    mostrarEquipe(ocorrencia.equipe);
     mostrarFotos(ocorrencia.imagem);
+    mostrarMapa(ocorrencia);
 }
 
 async function carregarOcorrencia() {
     const { data, error } = await banco
         .from("ocorrencia")
-        .select("id_ocorrencia, descricao, status_atual, data_registro, categoria(nome), localizacao(endereco, latitude, longitude), usuario(nome), imagem(url)")
+        .select("id_ocorrencia, descricao, status_atual, data_registro, equipe, categoria(nome), localizacao(endereco, latitude, longitude), usuario(nome), imagem(url)")
         .eq("id_ocorrencia", idOcorrencia)
         .maybeSingle();
 
@@ -202,28 +220,33 @@ botaoSalvarNotas.addEventListener("click", async () => {
 });
 
 document.querySelector(".atribuir").addEventListener("click", async () => {
-    const equipe = prompt("Digite o nome da equipe responsável:", localStorage.getItem(chaveEquipe) || "");
+    const atual = ocorrenciaAtual && ocorrenciaAtual.equipe ? ocorrenciaAtual.equipe : "";
+    const equipe = prompt("Digite o nome da equipe responsável:", atual);
 
     if (equipe === null) {
         return;
     }
 
     const nome = equipe.trim();
-    if (nome === "") {
-        alert("Informe o nome da equipe.");
+    if (nome.length < 2 || nome.length > 120) {
+        alert("Informe o nome da equipe (2 a 120 caracteres).");
         return;
     }
 
-    localStorage.setItem(chaveEquipe, nome);
-    mostrarEquipe();
+    const { data, error } = await banco
+        .from("ocorrencia")
+        .update({ equipe: nome })
+        .eq("id_ocorrencia", idOcorrencia)
+        .select("equipe");
 
-    const nota = await salvarNota("Equipe atribuída: " + nome);
-    if (!nota) {
-        alert("Equipe salva nesta máquina, mas a nota não foi gravada no banco.");
+    if (error || data.length === 0) {
+        alert("Não foi possível salvar a equipe.");
         return;
     }
 
-    alert("Equipe atribuída: " + nome);
+    ocorrenciaAtual.equipe = data[0].equipe;
+    mostrarEquipe(ocorrenciaAtual.equipe);
+    await salvarNota("Equipe atribuída: " + nome);
 });
 
 document.querySelector(".imprimir").addEventListener("click", () => {
@@ -252,8 +275,6 @@ async function iniciar() {
         voltarAoPainel();
         return;
     }
-
-    localStorage.removeItem("notasGerenciamento");
 
     await preencherIniciaisPerfil();
 

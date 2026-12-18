@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
-    <title>Gerenciamento de ocorrências</title>
+    <meta name="theme-color" content="#f2f6f7">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Gerenciamento de ocorrências - Inovarc</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="../../assets/css/tokens.css">
     <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../../assets/css/gerenciamento.css">
@@ -15,26 +19,58 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"
         integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"
         crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+        crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
     <script src="../../assets/js/supabase-config.js" defer></script>
     <script src="../../assets/js/cliente-supabase.js" defer></script>
     <script src="../../assets/js/protecao-admin.js" defer></script>
     <script src="../../assets/js/ocorrencias.js" defer></script>
+    <script src="../../assets/js/mapa.js" defer></script>
     <script src="../../assets/js/gerenciar.js" defer></script>
 </head>
 
 <body class="shell aguardando-acesso">
-    <header class="cabecalho">
-        <img src="../../assets/img/logo-inovarc.png" alt="Logo Inovarc" class="logo2">
-        <div class="relatorio" id="tituloSolicitacao">Solicitação</div>
-        <div class="cabecalho-direita no-print">
+
+    <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-voltar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+        </symbol>
+    </svg>
+
+    <header class="topo no-print">
+        <a class="topo-marca" href="../painel/index.html">
+            <img src="../../assets/img/logo-inovarc.png" alt="">
+            <span><strong>Inovarc</strong><small>Gestão urbana</small></span>
+        </a>
+
+        <nav class="topo-nav" aria-label="Seções do painel">
+            <a href="../painel/index.html" aria-current="page">Ocorrências</a>
+            <a href="../administradores/index.html">Administradores</a>
+        </nav>
+
+        <div class="topo-acoes">
             <div class="perfil" id="iniciaisPerfil">AD</div>
-            <a href="../acesso/index.html" data-sair>Sair</a>
+            <a class="btn-sair" href="../acesso/index.html" data-sair>Sair</a>
         </div>
     </header>
 
+    <div class="pagina-titulo titulo-gerenciar">
+        <div class="titulo-linha">
+            <a class="link-voltar no-print" href="../painel/index.html" aria-label="Voltar ao painel">
+                <svg aria-hidden="true"><use href="#i-voltar"></use></svg>
+            </a>
+            <h1 id="tituloSolicitacao">Solicitação</h1>
+            <span class="selo-status" id="seloTitulo"></span>
+        </div>
+    </div>
+
     <main class="container">
-        <section class="card foto-problema">
-            <h2>Foto do Problema</h2>
+        <section class="card foto-problema rolagem-interna">
+            <h2>Foto do problema</h2>
 
             <div class="imagem-ocorrencia">
                 <div id="fotos" class="fotos"></div>
@@ -44,66 +80,73 @@
         </section>
 
         <section class="card localizacao">
-            <h2>Localização Exata</h2>
+            <h2>Localização</h2>
 
             <div class="endereco">
-                <span>📍 Endereço</span>
+                <svg aria-hidden="true"><use href="#i-pin"></use></svg>
                 <p id="endereco"></p>
             </div>
 
             <div class="mapa">
-                <div class="marcador">📍</div>
+                <div id="mapaOcorrencia" class="mapa-leaflet" hidden></div>
+                <div class="marcador" id="semMapa">
+                    <svg aria-hidden="true"><use href="#i-pin"></use></svg>
+                    <span>Sem coordenadas de GPS</span>
+                </div>
                 <a id="linkMapa" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir no Google Maps →</a>
             </div>
         </section>
 
-        <section class="card detalhes">
-            <h2>Detalhes da Solicitação</h2>
+        <section class="card detalhes rolagem-interna">
+            <h2>Detalhes da solicitação</h2>
 
             <div class="informacao">
-                <span>Descrição do Cidadão</span>
+                <span>Descrição do cidadão</span>
                 <p id="descricao" class="texto-livre"></p>
             </div>
 
-            <div class="informacao">
-                <span>Data de Recebimento</span>
-                <p id="dataRecebimento"></p>
-            </div>
+            <div class="informacoes-grade">
+                <div class="informacao">
+                    <span>Recebida em</span>
+                    <p id="dataRecebimento"></p>
+                </div>
 
-            <div class="informacao">
-                <span>Reportado por</span>
-                <p id="reportadoPor"></p>
-            </div>
+                <div class="informacao">
+                    <span>Reportado por</span>
+                    <p id="reportadoPor"></p>
+                </div>
 
-            <div class="informacao">
-                <span>Equipe responsável</span>
-                <p id="equipeResponsavel">Não atribuída</p>
+                <div class="informacao">
+                    <span>Equipe responsável</span>
+                    <p id="equipeResponsavel">Não atribuída</p>
+                </div>
             </div>
         </section>
 
-        <section class="card historico">
+        <section class="card historico rolagem-interna">
             <h2>Histórico de status</h2>
             <ul id="listaHistorico" class="lista-historico"></ul>
         </section>
 
         <section class="card notas">
-            <h2>Notas Internas</h2>
+            <h2>Notas internas</h2>
 
-            <ul class="lista-notas"></ul>
+            <ul class="lista-notas rolagem-interna"></ul>
 
-            <textarea placeholder="Adicione observações sobre esta ocorrência. (ESCREVA AQUI.)" maxlength="2000"></textarea>
-
-            <button class="salvar-notas" type="button">Salvar nota</button>
+            <div class="nova-nota no-print">
+                <textarea placeholder="Adicione uma observação sobre esta ocorrência..." maxlength="2000" aria-label="Nova nota"></textarea>
+                <button class="salvar-notas" type="button">Salvar nota</button>
+            </div>
         </section>
 
-        <section class="card gerenciamento">
-            <h2>Gerenciar Status</h2>
+        <section class="card gerenciamento rolagem-interna">
+            <h2>Gerenciar status</h2>
 
-            <label>Status Atual</label>
+            <label>Status atual</label>
 
-            <div class="status-atual"></div>
+            <div class="status-atual selo-status"></div>
 
-            <label>Atualizar para:</label>
+            <label>Atualizar para</label>
 
             <div class="opcoes-status">
                 <button type="button" data-status="pendente">Pendente</button>
@@ -114,15 +157,15 @@
         </section>
 
         <section class="card acoes no-print">
-            <h2>Ações Rápidas</h2>
+            <h2>Ações rápidas</h2>
 
-            <button class="atribuir" type="button">Atribuir Equipe</button>
+            <button class="atribuir" type="button">Atribuir equipe</button>
 
-            <button class="imprimir" type="button">Imprimir Relatório</button>
+            <button class="imprimir" type="button">Imprimir relatório</button>
 
             <button class="compartilhar" type="button">Compartilhar</button>
 
-            <button class="voltar" type="button">Voltar</button>
+            <button class="voltar" type="button">Voltar ao painel</button>
         </section>
     </main>
 </body>

@@ -445,6 +445,38 @@ body.shell {
     line-height: 1.5;
 }
 
+.captcha:empty {
+    display: none;
+}
+
+.captcha {
+    display: flex;
+    justify-content: center;
+}
+
+.mfa-qr {
+    width: clamp(7rem, 20vh, 10rem);
+    height: clamp(7rem, 20vh, 10rem);
+    margin: 0 auto;
+    padding: 0.4rem;
+    border-radius: 0.8rem;
+    background: var(--cor-branco);
+}
+
+.mfa-segredo {
+    margin: 0;
+    color: var(--cor-muted-2);
+    font-size: 0.75rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#codigoMfa,
+#codigoEmail {
+    letter-spacing: 0.35em;
+    font-weight: 600;
+}
+
 @media (max-width: 900px) {
     .landing {
         justify-content: flex-start;

@@ -31,3 +31,8 @@ async function ehAdministrador() {
     const { data, error } = await banco.rpc("eh_administrador");
     return !error && data === true;
 }
+
+async function cadastroAdminAprovado() {
+    const { data, error } = await banco.rpc("cadastro_admin_aprovado");
+    return !error && data === true;
+}

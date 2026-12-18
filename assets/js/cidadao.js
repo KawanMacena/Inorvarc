@@ -81,18 +81,102 @@ function desenharMiniaturas() {
 
 campoDescricao.addEventListener("input", atualizarContador);
 
-campoFotos.addEventListener("change", () => {
-    const novos = Array.from(campoFotos.files || []);
-    const juntos = arquivosSelecionados.concat(novos).slice(0, 5);
-
+function adicionarFotos(novos) {
     if (arquivosSelecionados.length + novos.length > 5) {
         alert("Você pode enviar no máximo 5 fotos.");
     }
 
-    arquivosSelecionados = juntos;
-    campoFotos.value = "";
+    arquivosSelecionados = arquivosSelecionados.concat(novos).slice(0, 5);
     desenharMiniaturas();
+}
+
+campoFotos.addEventListener("change", () => {
+    adicionarFotos(Array.from(campoFotos.files || []));
+    campoFotos.value = "";
 });
+
+const dialogoCamera = document.getElementById("dialogoCamera");
+const videoCamera = document.getElementById("videoCamera");
+const campoFotoCamera = document.getElementById("fotoCamera");
+let fluxoCamera = null;
+let cameraFrontal = false;
+
+function pararCamera() {
+    if (fluxoCamera !== null) {
+        fluxoCamera.getTracks().forEach((faixa) => faixa.stop());
+        fluxoCamera = null;
+    }
+    videoCamera.srcObject = null;
+}
+
+async function ligarCamera() {
+    pararCamera();
+    fluxoCamera = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: cameraFrontal ? "user" : "environment" },
+        audio: false
+    });
+    videoCamera.srcObject = fluxoCamera;
+}
+
+document.getElementById("abrirCamera").addEventListener("click", async () => {
+    if (arquivosSelecionados.length >= 5) {
+        alert("Você já escolheu 5 fotos.");
+        return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        campoFotoCamera.click();
+        return;
+    }
+
+    try {
+        await ligarCamera();
+        dialogoCamera.showModal();
+    } catch (erro) {
+        alert("Não foi possível acessar a câmera. Permita o acesso no navegador ou escolha um arquivo.");
+    }
+});
+
+campoFotoCamera.addEventListener("change", () => {
+    adicionarFotos(Array.from(campoFotoCamera.files || []));
+    campoFotoCamera.value = "";
+});
+
+document.getElementById("trocarCamera").addEventListener("click", async () => {
+    cameraFrontal = !cameraFrontal;
+    try {
+        await ligarCamera();
+    } catch (erro) {
+        cameraFrontal = !cameraFrontal;
+        alert("Este aparelho não tem outra câmera disponível.");
+        ligarCamera().catch(() => dialogoCamera.close());
+    }
+});
+
+document.getElementById("capturarFoto").addEventListener("click", () => {
+    if (!videoCamera.videoWidth) {
+        return;
+    }
+
+    const quadro = document.createElement("canvas");
+    quadro.width = videoCamera.videoWidth;
+    quadro.height = videoCamera.videoHeight;
+    quadro.getContext("2d").drawImage(videoCamera, 0, 0);
+
+    quadro.toBlob((conteudo) => {
+        if (conteudo === null) {
+            alert("Não foi possível capturar a foto.");
+            return;
+        }
+
+        const foto = new File([conteudo], "camera-" + Date.now() + ".jpg", { type: "image/jpeg" });
+        adicionarFotos([foto]);
+        dialogoCamera.close();
+    }, "image/jpeg", 0.9);
+});
+
+document.getElementById("fecharCamera").addEventListener("click", () => dialogoCamera.close());
+dialogoCamera.addEventListener("close", pararCamera);
 
 botaoLimparFotos.addEventListener("click", () => {
     arquivosSelecionados = [];
@@ -238,7 +322,9 @@ formRelato.addEventListener("submit", async (evento) => {
 async function abrirDetalhe(ocorrencia) {
     ocorrenciaDetalhe = ocorrencia;
     document.getElementById("detalheTitulo").textContent = "#" + ocorrencia.id_ocorrencia + " · " + ocorrencia.categoria.nome;
-    document.getElementById("detalheStatus").textContent = nomesDeStatus[ocorrencia.status_atual];
+    const detalheStatus = document.getElementById("detalheStatus");
+    detalheStatus.textContent = nomesDeStatus[ocorrencia.status_atual];
+    detalheStatus.className = "selo-status status-" + ocorrencia.status_atual;
     document.getElementById("detalheLocal").textContent = textoDoLocal(ocorrencia.localizacao);
     document.getElementById("detalheDescricao").textContent = ocorrencia.descricao;
     document.getElementById("detalheData").textContent = formatarData(ocorrencia.data_registro);
@@ -256,12 +342,13 @@ function criarCard(ocorrencia) {
     const descricao = document.createElement("p");
     descricao.textContent = ocorrencia.descricao;
 
-    const meta = document.createElement("p");
+    const meta = document.createElement("span");
+    meta.className = "data-card";
     meta.textContent = formatarData(ocorrencia.data_registro);
 
-    const status = document.createElement("span");
-    status.className = "selo-status";
-    status.textContent = nomesDeStatus[ocorrencia.status_atual];
+    const topo = document.createElement("div");
+    topo.className = "topo-card";
+    topo.append(titulo, seloDeStatus(ocorrencia.status_atual));
 
     const ver = document.createElement("button");
     ver.type = "button";
@@ -285,11 +372,19 @@ function criarCard(ocorrencia) {
     acoes.className = "acoes-card";
     acoes.append(ver, compartilhar);
 
+    const rodape = document.createElement("div");
+    rodape.className = "rodape-card";
+    rodape.append(meta, acoes);
+
     const card = document.createElement("article");
     card.className = "item-ocorrencia";
-    card.append(titulo, local, descricao, meta, status, acoes);
+    card.dataset.status = ocorrencia.status_atual;
+    card.append(topo, local, descricao, rodape);
     return card;
 }
+
+const controlesMinhas = document.getElementById("paginacaoMinhas");
+const paginacaoMinhas = criarPaginacao(listaOcorrencias, listaOcorrencias, controlesMinhas, criarCard);
 
 function desenharMinhasOcorrencias() {
     const status = filtroMinhas.value;
@@ -297,7 +392,7 @@ function desenharMinhasOcorrencias() {
         return status === "" || ocorrencia.status_atual === status;
     });
 
-    resumoLista.textContent = filtradas.length + " solicitação(ões) exibida(s).";
+    resumoLista.textContent = filtradas.length + " solicitação(ões) encontrada(s).";
 
     if (filtradas.length === 0) {
         const aviso = document.createElement("p");
@@ -305,15 +400,17 @@ function desenharMinhasOcorrencias() {
         aviso.textContent = minhasOcorrencias.length === 0
             ? "Você ainda não registrou nenhuma solicitação."
             : "Nenhuma solicitação com esse status.";
+        paginacaoMinhas.mostrar([]);
         listaOcorrencias.replaceChildren(aviso);
         return;
     }
 
-    listaOcorrencias.replaceChildren(...filtradas.map(criarCard));
+    paginacaoMinhas.mostrar(filtradas);
 }
 
 async function carregarMinhasOcorrencias() {
     listaOcorrencias.replaceChildren();
+    controlesMinhas.classList.add("oculta");
 
     const aviso = document.createElement("p");
     aviso.className = "vazio";

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f2f6f7">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>Inovarc</title>
     <link rel="stylesheet" href="../../assets/css/tokens.css">
     <link rel="stylesheet" href="../../assets/css/base.css">
@@ -173,6 +173,8 @@
                         </div>
                     </div>
 
+                    <div class="captcha" data-captcha></div>
+
                     <button class="btn btn-primario btn-bloco" type="submit">
                         Entrar
                         <svg width="16" height="16" aria-hidden="true"><use href="#icone-entrar"></use></svg>
@@ -228,6 +230,8 @@
                             <button type="button" class="btn-olho" data-olho aria-label="Mostrar senha">Mostrar</button>
                         </div>
                     </div>
+
+                    <div class="captcha" data-captcha></div>
 
                     <button class="btn btn-primario btn-bloco" type="submit">
                         Entrar no painel
@@ -285,6 +289,8 @@
                                 minlength="8" maxlength="72" placeholder="Digite a senha novamente" required>
                         </div>
                     </div>
+
+                    <div class="captcha" data-captcha></div>
 
                     <button class="btn btn-primario btn-bloco" type="submit">Criar conta</button>
                     <span class="separador">ou</span>
@@ -371,6 +377,8 @@
                         </div>
                     </div>
 
+                    <div class="captcha" data-captcha></div>
+
                     <button class="btn btn-primario btn-bloco" type="submit">Solicitar cadastro</button>
                     <p class="troca-form">
                         Já tem acesso?
@@ -403,6 +411,57 @@
                     </div>
 
                     <button class="btn btn-primario btn-bloco" type="submit">Salvar nova senha</button>
+                </form>
+
+                <form id="confirmarCodigo" class="login-form glass" data-form="confirmar">
+                    <div class="icone-caixa cidadao icone-form" aria-hidden="true">
+                        <svg width="20" height="20"><use href="#icone-email"></use></svg>
+                    </div>
+                    <p class="eyebrow" id="confirmarEyebrow">Confirme seu e-mail</p>
+                    <h2 id="confirmarTitulo">Verifique sua caixa de entrada.</h2>
+                    <p class="form-apoio" id="confirmarTexto"></p>
+
+                    <div class="campo">
+                        <label for="codigoEmail">Código recebido por e-mail</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="codigoEmail" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code"
+                                pattern="[0-9]{6,10}" maxlength="10" placeholder="000000" required>
+                        </div>
+                    </div>
+
+                    <div class="captcha" data-captcha></div>
+
+                    <button class="btn btn-primario btn-bloco" type="submit">Confirmar código</button>
+                    <button class="btn btn-fantasma btn-bloco" type="button" id="reenviarCodigo">Reenviar e-mail</button>
+                    <p class="troca-form">
+                        E-mail errado?
+                        <a href="#" id="trocarEmailConfirmacao">Voltar e corrigir</a>
+                    </p>
+                </form>
+
+                <form id="verificarMfa" class="login-form glass" data-form="mfa">
+                    <div class="icone-caixa gestor icone-form" aria-hidden="true">
+                        <svg width="20" height="20"><use href="#icone-escudo"></use></svg>
+                    </div>
+                    <p class="eyebrow">Verificação em duas etapas</p>
+                    <h2>Confirme que é você.</h2>
+                    <p class="form-apoio" id="mfaInstrucao">Preparando a verificação...</p>
+
+                    <img class="mfa-qr" id="mfaQr" alt="QR Code para o aplicativo autenticador" hidden>
+                    <p class="mfa-segredo" id="mfaSegredo" hidden></p>
+
+                    <div class="campo">
+                        <label for="codigoMfa">Código de 6 dígitos</label>
+                        <div class="campo-controle">
+                            <svg aria-hidden="true"><use href="#icone-cadeado"></use></svg>
+                            <input id="codigoMfa" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code"
+                                pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primario btn-bloco" type="submit">Confirmar código</button>
+                    <button class="btn btn-fantasma btn-bloco" type="button" id="cancelarMfa">Cancelar e sair</button>
                 </form>
             </div>
         </div>

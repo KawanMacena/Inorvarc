@@ -9,16 +9,24 @@ async function protegerPagina() {
     }
 
     const { data } = await banco.auth.getSession();
-    const logado = data.session !== null;
-
-    if (!logado || !(await ehAdministrador())) {
-        await banco.auth.signOut();
+    if (data.session === null) {
         window.location.replace(paginaAcesso);
         return false;
     }
 
-    document.body.classList.remove("aguardando-acesso");
-    return true;
+    if (await ehAdministrador()) {
+        document.body.classList.remove("aguardando-acesso");
+        return true;
+    }
+
+    if (await cadastroAdminAprovado()) {
+        window.location.replace(paginaAcesso + "?mfa=1");
+        return false;
+    }
+
+    await banco.auth.signOut();
+    window.location.replace(paginaAcesso);
+    return false;
 }
 
 document.querySelectorAll("[data-sair]").forEach((link) => {
